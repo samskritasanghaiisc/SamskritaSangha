@@ -113,7 +113,37 @@
     .side td.newv { color: #F2B84B; }
     .side .big { font-size: 1.15rem; color: #F7B538; margin-top: 8px; }
 
+    /* fractions on the slate */
+    .anim-in { animation: show 0.5s ease-out both; animation-delay: var(--d, 0s); }
+    @media (prefers-reduced-motion: reduce) { .anim-in { animation: none; } }
+    .fline { font-family: Georgia, serif; font-size: 1.3rem; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 6px 0 10px; color: #F4EFE1; }
+    .fr { display: inline-flex; flex-direction: column; align-items: center; line-height: 1.15; vertical-align: middle; }
+    .fr > span:first-child { border-bottom: 1.5px solid currentColor; padding: 0 4px; }
+    .fr > span:last-child { padding: 0 4px; }
+    .fr.ansf, .ansf { color: #F7B538; font-weight: 700; }
+    .whole { padding: 0 2px; }
+    .opx { color: #F2B84B; }
+    .cv { display: inline-flex; flex-direction: column; align-items: center; }
+    .cv small, .note { font-size: 0.75rem; color: #9CC5CC; }
+    .unit { font-size: 1rem; color: #9CC5CC; }
+    .lcm { color: #F7B538; }
+    .ladder { border-collapse: collapse; font-family: Georgia, serif; font-size: 1.15rem; margin: 4px 0 8px; color: #F4EFE1; }
+    .ladder td { padding: 3px 12px; text-align: center; border-bottom: 1px solid rgba(244,239,225,0.25); }
+    .ladder td.pd { color: #F2B84B; border-right: 1.5px solid #F4EFE1; border-bottom: none; }
+    .ladder td.hitc { color: #F7B538; }
+    .ladder.units td { text-align: left; font-size: 1.05rem; }
+    .zgrid { display: grid; gap: 4px; margin-top: 10px; }
+    .zrow { display: grid; grid-template-columns: 110px 170px 140px 1fr; align-items: center; gap: 8px; font-family: Georgia, serif; font-size: 1.1rem; padding: 4px 0; border-bottom: 1px solid rgba(244,239,225,0.15); }
+    .zrow .zs { font-family: 'Noto Serif Devanagari', serif; color: #F2B84B; }
+    .zrow .ze { color: #9CC5CC; font-size: 0.95rem; }
+    .zrow .zr { color: #F7B538; }
+    .zrow small { color: #9CC5CC; font-size: 0.8rem; margin-left: 6px; }
+    .zrow .fr { font-size: 1rem; }
+    .done-card { background: var(--card-white); border-left: 5px solid var(--saffron-terracotta); border-radius: 6px; box-shadow: var(--shadow-card); padding: 18px 24px; font-family: Georgia, serif; font-size: 1.08rem; line-height: 1.7; color: var(--text-dark); }
+    .done-card a { color: var(--maroon-deep); font-weight: 700; }
+
     @media (max-width: 600px) {
+      .zrow { grid-template-columns: 1fr 1fr; }
       .vc { padding: 14px 16px; }
       .mula-dev { font-size: 1.14rem; }
       .topic-title { font-size: 1.45rem; }
@@ -275,6 +305,44 @@
     </div>
     <p class="calc-msg" id="crMsg" role="alert"></p>
     <div class="player" id="crPlayer"></div>
+  </section>
+
+  <section class="topic" id="s31">
+    <div class="topic-head"><h2 class="topic-title">भिन्नपरिकर्म <small>Fractions and the LCM</small></h2></div>
+    <div class="verse-card" data-verse="31"></div>
+    <div class="verse-card" data-verse="39"></div>
+    <div class="calc-inputs">
+      <div class="field"><label for="frA"><b>भिन्नानि</b> fractions</label><input id="frA" type="text" style="width:22ch" value="1/5 + 1/4 + 1/3 + 1/2 + 1/6" autocomplete="off"></div>
+      <div class="field"><label for="frB">then subtract from</label><input id="frB" type="text" inputmode="numeric" style="width:6ch" value="3" autocomplete="off"></div>
+      <div class="picks">From the book: <button type="button" data-fr="1/5 + 1/4 + 1/3 + 1/2 + 1/6" data-from="3">śloka 39</button><button type="button" data-fr="3 + 1/5 + 1/3">śloka 32 (a)</button><button type="button" data-fr="1/14 - 1/63">śloka 32 (b)</button></div>
+    </div>
+    <p class="calc-msg" id="frMsg" role="alert"></p>
+    <div class="player" id="frPlayer"></div>
+  </section>
+
+  <section class="topic" id="s34">
+    <div class="topic-head"><h2 class="topic-title">प्रभागजातिः <small>The miser and the beggar</small></h2></div>
+    <div class="verse-card" data-verse="34"></div>
+    <div class="player" id="miserPlayer"></div>
+  </section>
+
+  <section class="topic" id="s46">
+    <div class="topic-head"><h2 class="topic-title">शून्यपरिकर्माष्टकम् <small>Eight rules for zero</small></h2></div>
+    <div class="verse-card" data-verse="46"></div>
+    <div class="calc-inputs">
+      <div class="field"><label for="zrA"><b>राशिः</b> number</label><input id="zrA" type="text" inputmode="numeric" value="5" autocomplete="off"></div>
+      <div class="picks"><button type="button" id="zrReplay">↺ Replay</button></div>
+    </div>
+    <p class="calc-msg" id="zrMsg" role="alert"></p>
+    <div class="pati" id="zrBox"></div>
+  </section>
+
+  <section class="topic" id="done">
+    <div class="topic-head"><h2 class="topic-title">इति <small>Where we stopped</small></h2></div>
+    <div class="done-card">
+      <p style="margin:0 0 8px">In class we read the Līlāvatī from the invocation up to the eight rules of zero (śloka 47): units, place values, the eight operations on whole numbers, the same eight on fractions, and zero. That is about a third of the book. Only a few ślokas are shown on this page; the book has all of them with their meanings.</p>
+      <p style="margin:0">After this the class moved on to Kālidāsa’s Raghuvaṃśam. <a href="raghuvamsham.html">Continue to Raghuvamsham →</a></p>
+    </div>
   </section>
 
 </main>
@@ -499,6 +567,65 @@ const VERSES = {
       [['एवम्', 'thus'], ['घन-मूलम्', 'the cube root'], ['पंक्तिः भवेत्', 'is the paṅkti'], ['एवम् अतः पुनः च', 'and repeat from here in the same way']]
     ],
     bhava: 'Mark the units place as a cube place (घन), the next two as non-cube places (अघन), and repeat. From the last cube group subtract the largest cube and write its root apart. Divide the next place by three times the square of that root; the quotient is the next root digit, written in the paṅkti. Subtract three times the root times the square of the quotient from the next place, and the cube of the quotient from the place after that. Repeat with the whole root found so far. The paṅkti is then the cube root.'
+  },
+
+  31: {
+    mula: [
+      { dev: ['अन्योन्यहाराभिहतौ हरांशौ राश्योः समच्छेदविधानमेवम् ।', 'मिथो हराभ्यामपवर्तिताभ्यां यद्वा हरांशौ सुधियात्र गुण्यौ ॥ ३१ ॥'],
+        iast: ['anyonyahārābhihatau harāṃśau rāśyoḥ samacchedavidhānam evam |', 'mitho harābhyām apavartitābhyāṃ yad vā harāṃśau sudhiyātra guṇyau || 31 ||'] },
+      { dev: ['योगोऽन्तरं तुल्यहरांशकानां कल्प्यो हरो रूपमहारराशेः ॥ ३८ ॥'],
+        iast: ['yogo ’ntaraṃ tulyaharāṃśakānāṃ kalpyo haro rūpam ahārarāśeḥ || 38 ||'] }
+    ],
+    anvaya: [
+      [['राश्योः', 'of the two fractions'], ['हर-अंशौ', 'denominator and numerator'], ['अन्योन्य-हार-अभिहतौ', 'multiplied by the other’s denominator'], ['एवम्', 'thus'], ['सम-च्छेद-विधानम्', 'the denominators are made equal']],
+      [['यद्वा', 'or'], ['सुधिया', 'a wise person'], ['अत्र', 'here'], ['मिथः अपवर्तिताभ्याम् हराभ्याम्', 'by the denominators after dividing them by their common factor'], ['हर-अंशौ गुण्यौ', 'multiplies denominator and numerator']],
+      [['तुल्य-हर-अंशकानाम्', 'of fractions with the same denominator'], ['योगः अन्तरम्', 'the sum or difference (of numerators is taken)'], ['अहर-राशेः', 'for a number without a denominator'], ['हरः रूपम् कल्प्यः', 'the denominator is taken as 1']]
+    ],
+    bhava: 'To give two fractions the same denominator, multiply the numerator and denominator of each by the other’s denominator. Or, more wisely, first divide the two denominators by their common factor and multiply by those quotients; this gives the smallest common denominator, the LCM. Fractions with the same denominator are added or subtracted by their numerators (śloka 38), and a whole number is given the denominator 1.'
+  },
+
+  39: {
+    mula: [{
+      dev: ['पंचांशपादत्रिलवार्धषष्ठानेकीकृतान्ब्रूहि सखे ममैतान् ।', 'एभिश्च भागैरथ वर्जितानां किं स्यात्त्रयाणां कथयाऽऽशु शेषम् ॥ ३९ ॥'],
+      iast: ['pañcāṃśapādatrilavārdhaṣaṣṭhān ekīkṛtān brūhi sakhe mamaitān |', 'ebhiś ca bhāgair atha varjitānāṃ kiṃ syāt trayāṇāṃ kathayāśu śeṣam || 39 ||']
+    }],
+    anvaya: [
+      [['सखे', 'O friend'], ['पंच-अंश', 'a fifth'], ['पाद', 'a quarter'], ['त्रि-लव', 'a third'], ['अर्ध', 'a half'], ['षष्ठान्', 'and a sixth'], ['एतान् एकीकृतान्', 'these added together'], ['मम ब्रूहि', 'tell me']],
+      [['अथ', 'then'], ['एभिः भागैः वर्जितानाम्', 'when these parts are taken away'], ['त्रयाणाम्', 'from three'], ['किम् शेषम् स्यात्', 'what remains'], ['आशु कथय', 'tell quickly']]
+    ],
+    bhava: 'Friend, tell me the sum of a fifth, a quarter, a third, a half and a sixth. Then tell me quickly what remains when these parts are taken away from three.'
+  },
+
+  34: {
+    mula: [{
+      dev: ['द्रम्मार्धत्रिलवद्वयस्य सुमते पादत्रयं यद्भवेत्', 'तत्पंचांशकषोडशांशचरणः संप्रार्थितेनार्थिने ।', 'दत्तो येन वराटकाः कति कदर्येणार्पितास्तेन मे', 'ब्रूहि त्वं यदि वेत्सि वत्स गणिते जातिं प्रभागाभिधाम् ॥ ३४ ॥'],
+      iast: ['drammārdhatrilavadvayasya sumate pādatrayaṃ yad bhavet', 'tatpañcāṃśakaṣoḍaśāṃśacaraṇaḥ saṃprārthitenārthine |', 'datto yena varāṭakāḥ kati kadaryeṇārpitās tena me', 'brūhi tvaṃ yadi vetsi vatsa gaṇite jātiṃ prabhāgābhidhām || 34 ||']
+    }],
+    anvaya: [
+      [['सुमते', 'O wise one'], ['द्रम्म-अर्ध', 'of half a dramma'], ['त्रि-लव-द्वयस्य', 'two thirds of that'], ['पाद-त्रयम्', 'three quarters of that'], ['यत् भवेत्', 'whatever it is'],
+       ['तत्-पंच-अंशक-षोडश-अंश-चरणः', 'a quarter of a sixteenth of a fifth of that'], ['येन कदर्येण', 'by which miser'], ['संप्रार्थितेन', 'when earnestly begged'], ['अर्थिने दत्तः', 'was given to a beggar']],
+      [['तेन', 'by him'], ['कति वराटकाः अर्पिताः', 'how many cowries were given'], ['वत्स', 'my child'], ['यदि', 'if'], ['गणिते', 'in arithmetic'],
+       ['प्रभाग-अभिधाम् जातिम्', 'the kind called “fraction of a fraction”'], ['वेत्सि', 'you know'], ['त्वम् मे ब्रूहि', 'tell me']]
+    ],
+    bhava: 'A miser, earnestly begged, gave a beggar a quarter of a sixteenth of a fifth of three quarters of two thirds of half a dramma. If you know fractions of fractions, my child, tell me how many cowries he gave.'
+  },
+
+  46: {
+    mula: [
+      { dev: ['योगे खं क्षेपसमं वर्गादौ खं खभाजितो राशिः ।', 'खहरः स्यात्खगुणः खं खगुणश्चिन्त्यश्च शेषविधौ ॥ ४६ ॥'],
+        iast: ['yoge khaṃ kṣepasamaṃ vargādau khaṃ khabhājito rāśiḥ |', 'khaharaḥ syāt khaguṇaḥ khaṃ khaguṇaś cintyaś ca śeṣavidhau || 46 ||'] },
+      { dev: ['शून्ये गुणके जाते खं हारश्चेत् पुनस्तदा राशिः ।', 'अविकृत एव ज्ञेयस्तथैव खेनोनितश्च युतः ॥ ४७ ॥'],
+        iast: ['śūnye guṇake jāte khaṃ hāraś cet punas tadā rāśiḥ |', 'avikṛta eva jñeyas tathaiva khenonitaś ca yutaḥ || 47 ||'] }
+    ],
+    anvaya: [
+      [['योगे', 'in addition'], ['खम्', 'zero'], ['क्षेप-समम्', '(gives a sum) equal to the number added'], ['वर्ग-आदौ', 'in square and the rest'], ['खम्', '(the result is) zero']],
+      [['ख-भाजितः राशिः', 'a number divided by zero'], ['ख-हरः स्यात्', 'is a khahara (zero-denominator)'], ['ख-गुणः', 'a number multiplied by zero'], ['खम्', 'is zero'],
+       ['शेष-विधौ', 'but in the remaining operations'], ['ख-गुणः चिन्त्यः च', '“multiplied by zero” is kept in mind']],
+      [['गुणके शून्ये जाते', 'if the multiplier was zero'], ['पुनः', 'and again'], ['खम् हारः चेत्', 'zero is the divisor'], ['तदा राशिः', 'then the number'], ['अविकृतः एव ज्ञेयः', 'is known to be unchanged']],
+      [['तथा एव', 'likewise'], ['खेन ऊनितः युतः च', '(a number) with zero subtracted or added (is unchanged)']]
+    ],
+    bhava: 'Adding zero leaves a number as it is. The square, square root, cube and cube root of zero are zero. A number divided by zero is a khahara, a quantity with zero as its denominator. A number multiplied by zero is zero, but in the operations that follow one should remember that it was multiplied by zero: if it is later divided by zero, the original number comes back unchanged. Adding or subtracting zero also leaves a number unchanged.'
+
   }
 };
 
@@ -580,7 +707,8 @@ function makePlayer(host) {
   const btn = a => q(`[data-a="${a}"]`);
   function show() {
     const st = P.steps[P.i];
-    P.keys = renderBoard(q('.board'), st.rows, P.i === 0 ? null : P.keys);
+    if (st.html != null) { const bd = q('.board'); bd.style.display = 'block'; bd.style.gridTemplateColumns = ''; bd.innerHTML = st.html; }
+    else { q('.board').style.display = ''; P.keys = renderBoard(q('.board'), st.rows, P.i === 0 ? null : P.keys); }
     q('.side').innerHTML = st.side || '';
     q('.pl-cap').textContent = st.cap || '';
     q('.pl-step').textContent = `${P.i + 1} / ${P.steps.length}`;
@@ -1019,6 +1147,114 @@ function updCr(auto) {
 }
 onInput([cbA], updCb); onInput([crA], updCr);
 updCb(false); updCr(false);
+/* ════════ Fractions (ślokas 31, 38, 39) ════════ */
+const gcd = (x, y) => { x = Math.abs(x); y = Math.abs(y); while (y) [x, y] = [y, x % y]; return x; };
+const frac = (n, d, cls = '') => d === 1 ? `<span class="whole ${cls}">${n}</span>` : `<span class="fr ${cls}"><span>${n}</span><span>${d}</span></span>`;
+function parseTerms(str) {
+  const t = str.replace(/\s+/g, '').replace(/−/g, '-');
+  if (!t) return null;
+  const re = /([+-]?)(\d+)(?:\/(\d+))?/g; let m, out = [], used = 0;
+  while ((m = re.exec(t))) {
+    if (m.index !== used) return null;
+    used = re.lastIndex;
+    const d = m[3] ? +m[3] : 1;
+    if (d === 0) return null;
+    out.push({ s: m[1] === '-' ? -1 : 1, n: +m[2], d });
+  }
+  return used === t.length && out.length ? out : null;
+}
+function fractionSteps(terms, from) {
+  const steps = [];
+  const expr = (cls = '') => terms.map((t, i) => `${i ? `<span class="opx">${t.s < 0 ? '−' : '+'}</span>` : (t.s < 0 ? '<span class="opx">−</span>' : '')}${frac(t.n, t.d, cls)}`).join('');
+  const line = (inner, fresh) => `<div class="fline${fresh ? ' anim-in' : ''}">${inner}</div>`;
+  let dens = terms.map(t => t.d), ladder = [], primes = [];
+  const ladderHtml = (newRow) => `<table class="ladder"><tr><td></td>${terms.map(t => `<td>${t.d}</td>`).join('')}</tr>${ladder.map((r, i) =>
+      `<tr class="${i === newRow ? 'anim-in' : ''}"><td class="pd">${r.p}</td>${r.vals.map((v, k) => `<td class="${r.hit[k] ? 'hitc' : ''}">${v}</td>`).join('')}</tr>`).join('')}</table>`;
+  steps.push({ html: line(expr()), cap: 'To add or subtract fractions, first bring them to a common denominator (समच्छेद). Find the LCM of the denominators by dividing them repeatedly.' });
+  while (dens.some(d => d > 1)) {
+    let p = 2; while (!dens.some(d => d % p === 0)) p++;
+    const hit = dens.map(d => d % p === 0);
+    dens = dens.map(d => d % p === 0 ? d / p : d);
+    primes.push(p); ladder.push({ p, vals: dens.slice(), hit });
+    const which = terms.map((t, k) => hit[k] ? ladder.length > 1 ? ladder[ladder.length - 2].vals[k] : t.d : null).filter(v => v !== null);
+    steps.push({ html: line(expr()) + ladderHtml(ladder.length - 1), cap: `${p} divides ${which.join(', ')}. Divide those by ${p}; the others come down unchanged.` });
+  }
+  const L = primes.reduce((a, b) => a * b, 1);
+  const done = line(expr()) + ladderHtml(-1);
+  steps.push({ html: done + line(`<span class="lcm">LCM = ${primes.length ? primes.join(' × ') + ' = ' : ''}${L}</span>`, true), cap: `All are 1 now. The LCM is the product of the divisors: ${L}. This is the common denominator.` });
+  const conv = terms.map((t, i) => `${i ? `<span class="opx">${t.s < 0 ? '−' : '+'}</span>` : (t.s < 0 ? '<span class="opx">−</span>' : '')}<span class="cv">${frac(t.n * (L / t.d), L)}<small>×${L / t.d}</small></span>`).join('');
+  const base = done + line(`<span class="lcm">LCM = ${L}</span>`);
+  steps.push({ html: base + line(`= ${conv}`, true), cap: `Multiply the numerator and denominator of each fraction by LCM ÷ its denominator, so every denominator becomes ${L}.` });
+  const num = terms.reduce((a, t) => a + t.s * t.n * (L / t.d), 0);
+  const numsTxt = terms.map((t, i) => `${i ? (t.s < 0 ? ' − ' : ' + ') : (t.s < 0 ? '−' : '')}${t.n * (L / t.d)}`).join('');
+  steps.push({ html: base + line(`= ${conv}`) + line(`= ${frac(numsTxt, L)} = ${frac(num, L, 'ansf')}`, true), cap: `Same denominators: combine the numerators (śloka 38). ${numsTxt} = ${num}.` });
+  let acc = base + line(`= ${conv}`) + line(`= ${frac(numsTxt, L)} = ${frac(num, L)}`);
+  let N = num, D = L; const g = gcd(N, D);
+  if (g > 1) { N /= g; D /= g; acc += line(`= ${frac(N, D, 'ansf')} <small class="note">(÷${g})</small>`, true); steps.push({ html: acc, cap: `Cancel the common factor ${g}: ${num}/${L} = ${N}/${D}.` }); acc = acc.replace(' anim-in', ''); }
+  if (from != null) {
+    const W = from * D, R = W - N, g2 = gcd(R, D);
+    acc = acc.replace(/ ansf/g, '');
+    acc += line(`${from} − ${frac(N, D)} = ${frac(W, D)} − ${frac(N, D)} = ${frac(R / g2, D / g2, 'ansf')}`, true);
+    steps.push({ html: acc, cap: `Subtract from ${from}: write ${from} as ${W}/${D} (denominator ${D}) and subtract the numerators: ${W} − ${N} = ${R}.` });
+  }
+  return steps;
+}
+const frA = document.getElementById('frA'), frB = document.getElementById('frB'), frMsg = document.getElementById('frMsg'), frPlayer = makePlayer(document.getElementById('frPlayer'));
+function updFr(auto) {
+  const terms = parseTerms(frA.value);
+  if (!terms) { frMsg.textContent = 'Write the fractions like 1/5 + 1/4 − 1/3 (whole numbers are fine too).'; return; }
+  if (terms.length > 6 || terms.some(t => t.d > 999 || t.n > 9999)) { frMsg.textContent = 'Use at most 6 fractions, with denominators below 1000.'; return; }
+  const fb = frB.value.trim();
+  if (fb && !/^\d+$/.test(fb)) { frMsg.textContent = 'The number to subtract from should be a whole number, or leave it empty.'; return; }
+  frMsg.textContent = '';
+  frPlayer.load('Common denominator by LCM', fractionSteps(terms, fb ? +fb : null), auto);
+}
+document.querySelectorAll('[data-fr]').forEach(b => b.addEventListener('click', () => { frA.value = b.dataset.fr; frB.value = b.dataset.from || ''; updFr(true); }));
+onInput([frA, frB], updFr); updFr(false);
+
+/* ════════ The miser (śloka 34) ════════ */
+(function () {
+  const chain = [[1, 2], [2, 3], [3, 4], [1, 5], [1, 16], [1, 4]];
+  const ch = (cls) => chain.map(([n, d], i) => `${i ? '<span class="opx">×</span>' : ''}${frac(n, d, cls)}`).join('') + ' <span class="unit">dramma</span>';
+  const line = (inner, fresh) => `<div class="fline${fresh ? ' anim-in' : ''}">${inner}</div>`;
+  const s1 = line(ch());
+  const s2 = s1 + line(`= ${frac('1 × 2 × 3 × 1 × 1 × 1', '2 × 3 × 4 × 5 × 16 × 4')} = ${frac(6, 7680)} dramma`, true);
+  const s3 = s1 + line(`= ${frac('1 × 2 × 3 × 1 × 1 × 1', '2 × 3 × 4 × 5 × 16 × 4')} = ${frac(6, 7680)} dramma`) + line(`= ${frac(1, 1280, 'ansf')} dramma <small class="note">(÷6)</small>`, true);
+  const units = `<table class="ladder units"><tr><td>1 dramma</td><td>= 16 paṇa</td></tr><tr><td>1 paṇa</td><td>= 4 kākiṇī</td></tr><tr><td>1 kākiṇī</td><td>= 20 varāṭaka (cowries)</td></tr><tr><td>1 dramma</td><td>= 16 × 4 × 20 = 1280 cowries</td></tr></table>`;
+  const s4 = s3.replace(' anim-in', '').replace(' ansf', '') + `<div class="anim-in">${units}</div>`;
+  const s5 = s4.replace(' anim-in', '') + line(`<span class="lcm">${frac(1, 1280)} dramma = 1 cowrie</span>`, true);
+  const steps = [
+    { html: s1, cap: 'Read the verse from the start: half a dramma, two thirds of that, three quarters of that, a fifth, a sixteenth and a quarter. A fraction of a fraction is a product.' },
+    { html: s2, cap: 'Multiply all the numerators together and all the denominators together.' },
+    { html: s3, cap: '6 and 7680 share the factor 6, so the gift is 1/1280 of a dramma.' },
+    { html: s4, cap: 'Now the units from Chapter 1 (śloka 2): one dramma is 1280 cowries.' },
+    { html: s5, cap: 'So the miser gave the beggar exactly one cowrie, the smallest coin there was. Bhāskara is having some fun here.' }
+  ];
+  makePlayer(document.getElementById('miserPlayer')).load('A fraction of a fraction', steps, false);
+})();
+
+/* ════════ Zero (ślokas 46–47) ════════ */
+const zrA = document.getElementById('zrA'), zrMsg = document.getElementById('zrMsg'), zrBox = document.getElementById('zrBox');
+function updZr() {
+  const a = zrA.value.trim();
+  if (!/^\d+$/.test(a) || +a < 1) { zrMsg.textContent = 'Enter a whole number other than zero.'; return; }
+  zrMsg.textContent = '';
+  const rows = [
+    ['योगे', 'addition', `${a} + 0`, a],
+    ['वियोगे', 'subtraction', `${a} − 0`, a],
+    ['वर्गे', 'square', '0²', 0],
+    ['वर्गमूले', 'square root', '√0', 0],
+    ['घने', 'cube', '0³', 0],
+    ['घनमूले', 'cube root', '∛0', 0],
+    ['गुणने', 'multiplication', `${a} × 0`, '0 <small>(remember “× 0”)</small>'],
+    ['भागहारे', 'division', `${a} ÷ 0`, `${frac(a, 0)} <small>khahara</small>`],
+    ['पुनः भागे', 'then divided by zero', `(${a} × 0) ÷ 0`, `${a} <small>unchanged</small>`]
+  ];
+  zrBox.innerHTML = `<h4>The rules for zero with ${a}</h4><div class="zgrid">${rows.map((r, i) =>
+    `<div class="zrow anim-in" style="--d:${i * 0.45}s"><span class="zs">${r[0]}</span><span class="ze">${r[1]}</span><span class="zx">${r[2]}</span><span class="zr">= ${r[3]}</span></div>`).join('')}</div>`;
+}
+onInput([zrA], updZr); updZr();
+document.getElementById('zrReplay').addEventListener('click', updZr);
 </script>
 
 </body>
