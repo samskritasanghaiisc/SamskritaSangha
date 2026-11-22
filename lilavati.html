@@ -5,92 +5,166 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Lilavati of Bhaskaracharya — Samskrita Sangha IISc</title>
   <link rel="stylesheet" href="css/style.css?v=68">
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;600;700&family=Yatra+One&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;600;700&family=Kalam:wght@400;700&family=Yatra+One&display=swap" rel="stylesheet">
 
   <style>
-    /* ── Shared resource box (same as tarka / raghuvamsham) ── */
+    /* ── Resource box (same look as tarka / raghuvamsham) ── */
     .resource-tabs-box {
       max-width: 700px; margin: 20px auto 0; background: var(--card-white);
       border: 1.5px solid var(--border-subtle); border-left: 6px solid var(--maroon-deep);
       border-radius: 8px; padding: 18px 24px; box-shadow: var(--shadow-card);
-      display: flex; justify-content: center; align-items: center; gap: 30px; flex-wrap: wrap;
+      display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center;
     }
     .resource-tab-link {
       font-family: 'Segoe UI', system-ui, sans-serif; font-size: 1.15rem; font-weight: 700;
       color: var(--maroon-deep); text-decoration: none; padding: 6px 14px; border-radius: 4px;
       transition: all 0.2s ease; background: var(--bg-gold-tint);
     }
-    .resource-tab-link:hover { background: var(--maroon-deep); color: #FFFFFF; }
+    .resource-tab-link:hover, .resource-tab-link:focus-visible { background: var(--maroon-deep); color: #FFFFFF; }
+    .ref-note { font-size: 0.95rem; color: var(--text-muted); margin: 0; }
 
-    /* ── Reading progress through the book ── */
+    /* ── Progress through the book ── */
     .roadmap { max-width: 900px; margin: 36px auto 0; }
     .roadmap-bar { height: 10px; background: var(--bg-gold-tint); border-radius: 5px; overflow: hidden; }
     .roadmap-fill { height: 100%; width: 33%; background: var(--maroon-deep); }
     .roadmap-caption { margin-top: 8px; font-size: 0.98rem; color: var(--text-muted); text-align: center; }
-    .roadmap-list { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 16px; padding: 0; list-style: none; }
-    .roadmap-list li {
-      font-family: 'Noto Serif Devanagari', serif; font-size: 0.98rem; padding: 4px 12px;
-      border-radius: 14px; border: 1px solid var(--border-subtle); color: var(--text-muted); background: var(--card-white);
-    }
-    .roadmap-list li.done { background: var(--maroon-deep); color: #FFFFFF; border-color: var(--maroon-deep); }
 
     /* ── Jump-to chips ── */
     .topic-nav {
       position: sticky; top: 0; z-index: 5; background: var(--bg-saffron);
-      display: flex; gap: 8px; overflow-x: auto; padding: 12px 4px; margin: 36px 0 8px;
+      display: flex; gap: 8px; overflow-x: auto; padding: 12px 4px; margin: 30px 0 8px;
       border-bottom: 1px solid var(--border-subtle);
     }
     .topic-nav a {
       flex: 0 0 auto; font-family: 'Noto Serif Devanagari', serif; font-size: 1.02rem; font-weight: 600;
-      color: var(--maroon-deep); text-decoration: none; padding: 4px 12px; border-radius: 4px; background: var(--card-white);
-      border: 1px solid var(--border-subtle);
+      color: var(--maroon-deep); text-decoration: none; padding: 4px 12px; border-radius: 4px;
+      background: var(--card-white); border: 1px solid var(--border-subtle);
     }
     .topic-nav a:hover, .topic-nav a:focus-visible { background: var(--maroon-deep); color: #FFFFFF; }
 
-    /* ── One section per topic ── */
-    .topic { max-width: 900px; margin: 0 auto; padding-top: 40px; scroll-margin-top: 70px; }
+    /* ── Topic sections ── */
+    .topic { max-width: 900px; margin: 0 auto; padding-top: 44px; scroll-margin-top: 70px; }
     .topic-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; border-bottom: 2px solid var(--saffron-terracotta); padding-bottom: 8px; margin-bottom: 18px; }
-    .topic-num { font-family: 'Noto Serif Devanagari', serif; font-size: 1.1rem; color: var(--saffron-terracotta); font-weight: 700; }
+    .topic-num { font-family: 'Noto Serif Devanagari', serif; font-size: 1.05rem; color: var(--saffron-terracotta); font-weight: 700; }
     .topic-title { font-family: 'Noto Serif Devanagari', serif; font-size: 1.8rem; color: var(--maroon-deep); font-weight: 700; margin: 0; }
     .topic-en { font-size: 1.05rem; color: var(--text-muted); }
+    .prose { font-size: 1.08rem; line-height: 1.7; color: var(--text-dark); margin: 0 0 14px; }
+    .prose strong { color: var(--maroon-deep); }
 
-    .verse {
-      font-family: 'Noto Serif Devanagari', serif; font-size: 1.3rem; line-height: 1.85; color: var(--maroon-deep);
-      font-weight: 600; background: var(--card-white); border-left: 5px solid var(--maroon-deep);
-      border-radius: 6px; padding: 18px 24px; box-shadow: var(--shadow-card); margin: 0 0 14px;
+    /* ── Verse card ── */
+    .verse-card { background: var(--card-white); border-radius: 8px; box-shadow: var(--shadow-card); border-left: 5px solid var(--maroon-deep); overflow: hidden; margin-bottom: 18px; }
+    .mula { padding: 20px 24px 14px; }
+    .mula-dev { font-family: 'Noto Serif Devanagari', serif; font-size: 1.32rem; line-height: 1.85; color: var(--maroon-deep); font-weight: 600; }
+    .mula-dev .vnum { color: var(--saffron-terracotta); font-size: 1.05rem; }
+    .mula-iast { margin-top: 8px; font-style: italic; color: var(--text-muted); font-size: 1.02rem; line-height: 1.6; }
+    .mula + .mula { border-top: 1px dashed var(--border-subtle); padding-top: 14px; }
+
+    .vc-section { border-top: 1px solid var(--border-subtle); padding: 16px 24px; }
+    .vc-label { font-family: 'Noto Serif Devanagari', serif; font-weight: 700; color: var(--saffron-terracotta); font-size: 1.05rem; margin: 0 0 10px; }
+    .vc-label span { font-family: 'Segoe UI', system-ui, sans-serif; font-weight: 600; font-size: 0.92rem; color: var(--text-muted); margin-left: 6px; }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip-break { flex-basis: 100%; height: 0; }
+    .chip {
+      display: inline-flex; flex-direction: column; align-items: flex-start; gap: 1px; cursor: pointer;
+      background: var(--bg-saffron); border: 1px solid var(--border-subtle); border-radius: 6px;
+      padding: 6px 10px; color: var(--maroon-deep); font: inherit; text-align: left;
     }
-    .verse-label { display: block; font-family: 'Segoe UI', system-ui, sans-serif; font-size: 0.9rem; font-weight: 700; color: var(--saffron-terracotta); margin-bottom: 6px; }
-    .verse.example { border-left-color: var(--saffron-terracotta); }
-    .rule { font-size: 1.08rem; line-height: 1.65; color: var(--text-dark); margin: 0 0 16px; }
-    .rule strong { color: var(--maroon-deep); }
+    .chip .d { font-family: 'Noto Serif Devanagari', serif; font-size: 1.12rem; font-weight: 600; line-height: 1.4; }
+    .chip .t { font-size: 0.86rem; font-style: italic; color: var(--text-muted); }
+    .chip:hover { border-color: var(--saffron-terracotta); }
+    .chip[aria-pressed="true"] { background: var(--maroon-deep); border-color: var(--maroon-deep); color: #FFFFFF; }
+    .chip[aria-pressed="true"] .t { color: #F5D9C9; }
+    .chip:focus-visible, .tab:focus-visible, .ctl:focus-visible, .linkbtn:focus-visible { outline: 3px solid var(--saffron-terracotta); outline-offset: 2px; }
 
-    /* ── The pāṭī: Bhaskara calls his book a pāṭī, the board arithmetic was worked on ── */
-    .pati {
-      background: #2F3B33; color: #F3EEDC; border-radius: 8px; padding: 20px 24px; margin: 0 0 16px;
-      box-shadow: inset 0 0 0 6px #4A3A28, 0 4px 18px rgba(0,0,0,0.12); overflow-x: auto;
-    }
-    .pati-label { font-family: 'Noto Serif Devanagari', serif; font-size: 1rem; color: #E8C872; margin-bottom: 10px; }
-    .pati pre {
-      margin: 0; font-family: ui-monospace, 'Cascadia Mono', 'Consolas', monospace; font-size: 1.05rem;
-      line-height: 1.6; white-space: pre; color: #F3EEDC;
-    }
-    .pati .ans { color: #E8C872; font-weight: 700; }
+    .word-panel { margin-top: 12px; min-height: 64px; background: var(--bg-saffron); border-radius: 6px; padding: 12px 16px; }
+    .word-panel .hint { color: var(--text-muted); font-size: 0.98rem; }
+    .wp-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; }
+    .wp-dev { font-family: 'Noto Serif Devanagari', serif; font-size: 1.3rem; font-weight: 700; color: var(--maroon-deep); }
+    .wp-iast { font-style: italic; color: var(--text-muted); }
+    .wp-mean { margin-top: 4px; font-size: 1.05rem; color: var(--text-dark); }
+    .wp-parts { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 0.98rem; }
+    .wp-parts .pt { background: var(--card-white); border: 1px solid var(--border-subtle); border-radius: 4px; padding: 2px 8px; }
+    .wp-parts .pt b { font-family: 'Noto Serif Devanagari', serif; color: var(--maroon-deep); }
+    .wp-parts .plus { color: var(--saffron-terracotta); font-weight: 700; }
 
-    .unit-table { width: 100%; border-collapse: collapse; background: var(--card-white); box-shadow: var(--shadow-card); border-radius: 6px; overflow: hidden; margin-bottom: 16px; }
-    .unit-table th, .unit-table td { padding: 10px 14px; border-bottom: 1px solid var(--border-subtle); text-align: left; font-size: 1.05rem; }
-    .unit-table th { background: var(--maroon-deep); color: #FFFFFF; }
-    .unit-table td:first-child { font-family: 'Noto Serif Devanagari', serif; font-weight: 700; color: var(--maroon-deep); }
+    .linkbtn { background: none; border: none; padding: 0; margin-top: 12px; color: var(--saffron-terracotta); font: inherit; font-weight: 700; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+    .pp-table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 1rem; }
+    .pp-table th, .pp-table td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--border-subtle); vertical-align: top; }
+    .pp-table th { color: var(--text-muted); font-weight: 600; font-size: 0.9rem; }
+    .pp-table td:first-child { font-family: 'Noto Serif Devanagari', serif; font-weight: 700; color: var(--maroon-deep); white-space: nowrap; }
+    .pp-table td:nth-child(2) { font-style: italic; color: var(--text-muted); }
+    .pp-wrap { overflow-x: auto; }
 
-    .place-strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 6px; margin-bottom: 16px; }
-    .place-cell { background: var(--card-white); border: 1px solid var(--border-subtle); border-radius: 4px; padding: 8px 10px; text-align: center; }
-    .place-cell .nm { display: block; font-family: 'Noto Serif Devanagari', serif; font-weight: 700; color: var(--maroon-deep); font-size: 1.1rem; }
-    .place-cell .pw { font-size: 0.92rem; color: var(--text-muted); }
+    .anvaya { font-family: 'Noto Serif Devanagari', serif; font-size: 1.12rem; line-height: 1.8; color: var(--text-dark); margin: 0; }
+    .bhava { font-size: 1.06rem; line-height: 1.7; color: var(--text-dark); margin: 0; }
+
+    /* ── Method list for verses 15–17 ── */
+    .method-list { list-style: none; padding: 0; margin: 0; counter-reset: m; display: grid; gap: 10px; }
+    .method-list li { counter-increment: m; display: grid; grid-template-columns: 34px 1fr; gap: 4px 12px; align-items: start; }
+    .method-list li::before { content: counter(m); grid-row: span 2; width: 30px; height: 30px; border-radius: 50%; background: var(--maroon-deep); color: #FFFFFF; display: grid; place-items: center; font-weight: 700; }
+    .method-list .mname { font-weight: 700; color: var(--maroon-deep); }
+    .method-list .mname i { font-family: 'Noto Serif Devanagari', serif; font-style: normal; color: var(--saffron-terracotta); font-weight: 600; margin-left: 6px; }
+    .method-list .mdesc { color: var(--text-dark); font-size: 1.02rem; line-height: 1.55; }
+
+    /* ── The pāṭī (slate) used for working ── */
+    .pati { background: #2F3B33; color: #F3EEDC; border-radius: 10px; box-shadow: inset 0 0 0 7px #5A4530, 0 6px 22px rgba(0,0,0,0.16); padding: 22px 24px; }
+    .pati-small { padding: 16px 18px; }
+    .board-scroll { overflow-x: auto; padding: 6px 0 2px; }
+    .board { display: inline-grid; column-gap: 0; row-gap: 2px; font-family: 'Kalam', 'Comic Sans MS', cursive; font-size: 1.7rem; line-height: 1.25; }
+    .board .lbl { font-family: 'Kalam', cursive; font-size: 1.05rem; color: #B9CDB9; padding-right: 16px; align-self: center; white-space: nowrap; }
+    .board .op { width: 1.1em; text-align: center; color: #E8C872; }
+    .board .cell { width: 1.05em; text-align: center; border-radius: 50%; }
+    .board .cell.hl { background: rgba(242,179,90,0.28); box-shadow: 0 0 0 2px #F2B35A; color: #FFF6DA; }
+    .board .row-small .cell { font-size: 0.95rem; color: #9FC6A8; align-self: end; }
+    .board .rule { border-top: 2px solid #F3EEDC; opacity: 0.85; margin: 3px 0; height: 0; }
+    .board .ans { color: #E8C872; font-weight: 700; }
+    .board .fresh { animation: chalk 0.55s ease-out both; animation-delay: var(--d, 0s); }
+    @keyframes chalk { from { opacity: 0; transform: translateY(-6px) scale(1.25); filter: blur(2px); } to { opacity: 1; transform: none; filter: none; } }
+
+    /* ── The interactive multiplier ── */
+    .calc { margin-top: 10px; }
+    .calc-inputs { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px; margin-bottom: 14px; }
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field label { font-size: 0.92rem; color: var(--text-muted); font-weight: 600; }
+    .field label b { font-family: 'Noto Serif Devanagari', serif; color: var(--maroon-deep); }
+    .field input { font-size: 1.3rem; width: 9ch; padding: 6px 10px; border: 1.5px solid var(--border-subtle); border-radius: 6px; font-family: 'Kalam', cursive; color: var(--maroon-deep); background: #FFFFFF; }
+    .field input:focus { outline: none; border-color: var(--saffron-terracotta); box-shadow: 0 0 0 3px rgba(200,56,3,0.18); }
+    .times { font-size: 1.6rem; color: var(--saffron-terracotta); padding-bottom: 6px; }
+    .calc-msg { color: #B3261E; font-weight: 600; min-height: 1.4em; margin: -6px 0 8px; }
+
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .tab { font: inherit; font-weight: 700; font-size: 0.98rem; padding: 7px 12px; border-radius: 6px; border: 1.5px solid var(--border-subtle); background: var(--card-white); color: var(--maroon-deep); cursor: pointer; }
+    .tab[aria-selected="true"] { background: var(--maroon-deep); color: #FFFFFF; border-color: var(--maroon-deep); }
+    .tab small { font-weight: 400; opacity: 0.8; margin-left: 4px; }
+
+    .method-cfg { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 12px; font-size: 1rem; color: var(--text-dark); min-height: 38px; }
+    .method-cfg input { font-size: 1.05rem; width: 10ch; padding: 4px 8px; border: 1.5px solid var(--border-subtle); border-radius: 6px; font-family: 'Kalam', cursive; color: var(--maroon-deep); }
+    .method-cfg .sutra-ref { font-family: 'Noto Serif Devanagari', serif; color: var(--maroon-deep); background: var(--bg-gold-tint); padding: 3px 10px; border-radius: 4px; }
+
+    .pati-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+    .pati-title { font-family: 'Kalam', cursive; font-size: 1.15rem; color: #E8C872; }
+    .step-count { font-family: 'Kalam', cursive; color: #B9CDB9; }
+    .caption { font-family: 'Kalam', cursive; font-size: 1.18rem; color: #F3EEDC; border-top: 1px dashed rgba(243,238,220,0.35); margin-top: 14px; padding-top: 10px; min-height: 3.2em; }
+    .controls { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+    .ctl { font: inherit; font-weight: 700; background: #F3EEDC; color: #2F3B33; border: none; border-radius: 6px; padding: 7px 14px; cursor: pointer; }
+    .ctl:disabled { opacity: 0.4; cursor: default; }
+    .ctl.ghost { background: transparent; color: #F3EEDC; border: 1.5px solid rgba(243,238,220,0.5); }
+
+    .compare { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; margin-top: 14px; }
+    .compare .pati-small .board { font-size: 1.25rem; }
+    .compare .pati-small .board .lbl { font-size: 0.9rem; }
+    .compare h4 { margin: 0 0 6px; font-family: 'Kalam', cursive; color: #E8C872; font-weight: 400; font-size: 1.05rem; }
+    .division-note { margin-top: 14px; font-size: 1.05rem; color: var(--text-dark); background: var(--bg-gold-tint); padding: 10px 14px; border-radius: 6px; }
 
     @media (max-width: 600px) {
-      .verse { font-size: 1.12rem; padding: 14px 16px; }
+      .mula, .vc-section { padding-left: 16px; padding-right: 16px; }
+      .mula-dev { font-size: 1.14rem; }
       .topic-title { font-size: 1.5rem; }
-      .pati pre { font-size: 0.95rem; }
+      .board { font-size: 1.4rem; }
+      .pati { padding: 16px; }
     }
+    @media (prefers-reduced-motion: reduce) { .board .fresh { animation: none; } }
   </style>
 </head>
 <body>
@@ -125,347 +199,122 @@
       <span class="devanagari-text" style="font-weight: 700;">भास्कराचार्यस्य</span><br>
       <span class="devanagari-text" style="font-size: 2.6rem; color: var(--maroon-deep); font-weight: 700;">लीलावती</span>
     </h1>
-    <p class="page-subtitle" style="margin-top: 8px;">Each rule as Bhaskaracharya states it, followed by his own example verse and the working, step by step.</p>
+    <p class="page-subtitle" style="margin-top: 8px;">Selected ślokas with word-by-word meaning. Tap any word to see what it means.</p>
     <div style="width: 60px; height: 3px; background: var(--saffron-terracotta); margin: 12px auto 0; border-radius: 2px;"></div>
   </div>
 
-  <!-- TODO: replace each # with the real link, or delete the ones you don't need -->
   <div class="resource-tabs-box">
-    <a href="#" target="_blank" rel="noopener noreferrer" class="resource-tab-link">Read Lilavati Online ↗</a>
-    <a href="#" target="_blank" rel="noopener noreferrer" class="resource-tab-link">Download Book (PDF)</a>
-    <a href="#" target="_blank" rel="noopener noreferrer" class="resource-tab-link">Class Notes ↗</a>
+    <a href="https://archive.org/details/UQXV_lilavati-of-bhaskaracharya-by-krishnaji-shankara-patwardhan-somashekhara-amrita-/mode/2up" target="_blank" rel="noopener noreferrer" class="resource-tab-link">Read / Download the Book ↗</a>
+    <p class="ref-note">Our reference: <em>Līlāvatī of Bhāskarācārya</em>, translated by K. S. Patwardhan, S. A. Naimpally and S. L. Singh. Śloka numbers on this page follow this edition.</p>
   </div>
 
-  <!-- How far we have read: add class="done" to a chapter once it is covered, and widen .roadmap-fill -->
   <div class="roadmap">
     <div class="roadmap-bar" role="img" aria-label="About one third of the book covered"><div class="roadmap-fill"></div></div>
-    <p class="roadmap-caption">Read in class so far: about a third of the book, up to cube roots (घनमूलम्).</p>
-    <ul class="roadmap-list">
-      <li class="done">परिभाषा</li>
-      <li class="done">सङ्ख्यास्थानानि</li>
-      <li class="done">परिकर्माष्टकम्</li>
-      <li>भिन्नपरिकर्माष्टकम्</li>
-      <li>शून्यपरिकर्म</li>
-      <li>प्रकीर्णकम्</li>
-      <li>मिश्रव्यवहारः</li>
-      <li>श्रेढीव्यवहारः</li>
-      <li>क्षेत्रव्यवहारः</li>
-      <li>खातादिव्यवहाराः</li>
-      <li>छायाव्यवहारः</li>
-      <li>कुट्टकः</li>
-      <li>अङ्कपाशः</li>
-    </ul>
+    <p class="roadmap-caption">Read in class so far: about a third of the book, up to cube roots.</p>
   </div>
 
-  <div class="topic-nav" role="navigation" aria-label="Jump to topic">
-    <a href="#mangalam">मङ्गलम्</a>
-    <a href="#paribhasha">परिभाषा</a>
-    <a href="#sthana">स्थानानि</a>
-    <a href="#sankalana">सङ्कलनम्</a>
-    <a href="#gunana">गुणनम्</a>
-    <a href="#bhaga">भागहारः</a>
-    <a href="#varga">वर्गः</a>
-    <a href="#vargamula">वर्गमूलम्</a>
-    <a href="#ghana">घनः</a>
-    <a href="#ghanamula">घनमूलम्</a>
+  <div class="topic-nav" role="navigation" aria-label="Jump to śloka">
+    <a href="#s1">श्लोकः १ · मङ्गलम्</a>
+    <a href="#s11">श्लोकः ११ · गणेशवन्दनम्</a>
+    <a href="#s13">श्लोकः १३ · सङ्कलनम्</a>
+    <a href="#s15">श्लोकाः १५–१७ · गुणनम्</a>
+    <a href="#s18">श्लोकः १८ · try it yourself</a>
   </div>
 
-  <!--
-    TEMPLATE FOR A NEW TOPIC — copy this block, fill it, delete what you don't need:
-
-    <section class="topic" id="short-id">
-      <div class="topic-head">
-        <span class="topic-num">१०</span>
-        <h2 class="topic-title">विषयः</h2>
-        <span class="topic-en">English name</span>
-      </div>
-      <div class="verse"><span class="verse-label">सूत्रम् · the rule (verse no.)</span>पङ्क्तिः १ ।<br>पङ्क्तिः २ ॥</div>
-      <p class="rule"><strong>In plain words:</strong> ...</p>
-      <div class="verse example"><span class="verse-label">उदाहरणम् · example (verse no.)</span>...</div>
-      <div class="pati"><div class="pati-label">पाट्याम् · working</div><pre>
-      ...
-      <span class="ans">answer</span></pre></div>
-    </section>
-  -->
-
-  <!-- ० मङ्गलाचरणम् -->
-  <section class="topic" id="mangalam">
+  <!-- ═════ Śloka 1 ═════ -->
+  <section class="topic" id="s1">
     <div class="topic-head">
-      <span class="topic-num">०</span>
+      <span class="topic-num">श्लोकः १</span>
       <h2 class="topic-title">मङ्गलाचरणम्</h2>
-      <span class="topic-en">Invocation</span>
+      <span class="topic-en">Invocation to Gaṇeśa</span>
     </div>
-    <div class="verse">
-      <span class="verse-label">श्लोकः १</span>
-      प्रीतिं भक्तजनस्य यो जनयते विघ्नं विनिघ्नन् स्मृतः<br>
-      तं वृन्दारकवृन्दवन्दितपदं नत्वा मतङ्गाननम् ।<br>
-      पाटीं सद्गणितस्य वच्मि चतुरप्रीतिप्रदां प्रस्फुटां<br>
-      संक्षिप्ताक्षरकोमलामलपदैर्लालित्यलीलावतीम् ॥
-    </div>
-    <p class="rule"><strong>Meaning:</strong> Bowing to the elephant-faced Ganesha, who brings joy to devotees and removes obstacles when remembered, I set out this clear pāṭī of good arithmetic, delightful to the clever, playful in its charm, in brief, gentle and flawless words. The pun on <em>līlāvatī</em> (“the playful one”) gives the book its name.</p>
+    <div class="verse-card" data-verse="1"></div>
   </section>
 
-  <!-- १ परिभाषा -->
-  <section class="topic" id="paribhasha">
+  <!-- ═════ Śloka 11 ═════ -->
+  <section class="topic" id="s11">
     <div class="topic-head">
-      <span class="topic-num">१</span>
-      <h2 class="topic-title">परिभाषा</h2>
-      <span class="topic-en">Units of measure</span>
+      <span class="topic-num">श्लोकः ११</span>
+      <h2 class="topic-title">गणेशवन्दनम्</h2>
+      <span class="topic-en">Gaṇeśa invoked again, at the start of Chapter 2</span>
     </div>
-    <div class="verse">
-      <span class="verse-label">श्लोकः २ · money</span>
-      वराटकानां दशकद्वयं यत् सा काकिणी ताश्च पणश्चतस्रः ।<br>
-      ते षोडश द्रम्म इहावगम्यो द्रम्मैस्तथा षोडशभिश्च निष्कः ॥
-    </div>
-    <table class="unit-table">
-      <thead><tr><th>Unit</th><th>Equals</th><th>In वराटक (cowries)</th></tr></thead>
-      <tbody>
-        <tr><td>काकिणी</td><td>20 वराटक</td><td>20</td></tr>
-        <tr><td>पण</td><td>4 काकिणी</td><td>80</td></tr>
-        <tr><td>द्रम्म</td><td>16 पण</td><td>1,280</td></tr>
-        <tr><td>निष्क</td><td>16 द्रम्म</td><td>20,480</td></tr>
-      </tbody>
-    </table>
-    <!-- Add the verses and tables for weights (गुञ्जा, माष, कर्ष…), length (अङ्गुल, हस्त, योजन…),
-         grain volume and time here in the same format. -->
+    <div class="verse-card" data-verse="11"></div>
   </section>
 
-  <!-- २ सङ्ख्यास्थानानि -->
-  <section class="topic" id="sthana">
+  <!-- ═════ Śloka 13 ═════ -->
+  <section class="topic" id="s13">
     <div class="topic-head">
-      <span class="topic-num">२</span>
-      <h2 class="topic-title">सङ्ख्यास्थानानि</h2>
-      <span class="topic-en">Names of the decimal places</span>
-    </div>
-    <div class="verse">
-      एकदशशतसहस्रायुतलक्षप्रयुतकोटयः क्रमशः ।<br>
-      अर्बुदमब्जं खर्वनिखर्वमहापद्मशङ्कवस्तस्मात् ॥<br>
-      जलधिश्चान्त्यं मध्यं परार्धमिति दशगुणोत्तराः संज्ञाः ।<br>
-      सङ्ख्यायाः स्थानानां व्यवहारार्थं कृताः पूर्वैः ॥
-    </div>
-    <p class="rule"><strong>In plain words:</strong> each place is ten times the one before it. The ancients named eighteen places, from one up to 10<sup>17</sup>.</p>
-    <div class="place-strip">
-      <div class="place-cell"><span class="nm">एक</span><span class="pw">10⁰</span></div>
-      <div class="place-cell"><span class="nm">दश</span><span class="pw">10¹</span></div>
-      <div class="place-cell"><span class="nm">शत</span><span class="pw">10²</span></div>
-      <div class="place-cell"><span class="nm">सहस्र</span><span class="pw">10³</span></div>
-      <div class="place-cell"><span class="nm">अयुत</span><span class="pw">10⁴</span></div>
-      <div class="place-cell"><span class="nm">लक्ष</span><span class="pw">10⁵</span></div>
-      <div class="place-cell"><span class="nm">प्रयुत</span><span class="pw">10⁶</span></div>
-      <div class="place-cell"><span class="nm">कोटि</span><span class="pw">10⁷</span></div>
-      <div class="place-cell"><span class="nm">अर्बुद</span><span class="pw">10⁸</span></div>
-      <div class="place-cell"><span class="nm">अब्ज</span><span class="pw">10⁹</span></div>
-      <div class="place-cell"><span class="nm">खर्व</span><span class="pw">10¹⁰</span></div>
-      <div class="place-cell"><span class="nm">निखर्व</span><span class="pw">10¹¹</span></div>
-      <div class="place-cell"><span class="nm">महापद्म</span><span class="pw">10¹²</span></div>
-      <div class="place-cell"><span class="nm">शङ्कु</span><span class="pw">10¹³</span></div>
-      <div class="place-cell"><span class="nm">जलधि</span><span class="pw">10¹⁴</span></div>
-      <div class="place-cell"><span class="nm">अन्त्य</span><span class="pw">10¹⁵</span></div>
-      <div class="place-cell"><span class="nm">मध्य</span><span class="pw">10¹⁶</span></div>
-      <div class="place-cell"><span class="nm">परार्ध</span><span class="pw">10¹⁷</span></div>
-    </div>
-  </section>
-
-  <!-- ३ सङ्कलनव्यवकलने -->
-  <section class="topic" id="sankalana">
-    <div class="topic-head">
-      <span class="topic-num">३</span>
+      <span class="topic-num">श्लोकः १३</span>
       <h2 class="topic-title">सङ्कलन-व्यवकलने</h2>
-      <span class="topic-en">Addition and subtraction</span>
+      <span class="topic-en">Addition and subtraction, in half a verse</span>
     </div>
-    <!-- Add the सूत्रम् verse for this rule here -->
-    <p class="rule"><strong>The rule:</strong> add or subtract the digits place by place, matching each place with the same place, working from the units upward or from the highest place downward.</p>
-    <div class="verse example">
-      <span class="verse-label">उदाहरणम्</span>
-      अयि बाले लीलावति मतिमति ब्रूहि सहितान्<br>
-      द्विपञ्चद्वात्रिंशत्त्रिनवतिशताष्टादश दश ।<br>
-      शतोपेतानेतानयुतवियुतांश्चापि वद मे<br>
-      यदि व्यक्ते युक्तिव्यवकलनमार्गेऽसि कुशला ॥
-    </div>
-    <p class="rule">“Dear clever Lilavati, tell me the sum of 2, 5, 32, 193, 18, 10 and 100, and also what is left when that sum is taken from 10,000.”</p>
-    <div class="pati">
-      <div class="pati-label">पाट्याम् · working</div>
-<pre>    2
-    5
-   32
-  193
-   18
-   10
-+ 100
-─────
-  <span class="ans">360</span>   सङ्कलनम्
-
-10000
-− 360
-─────
- <span class="ans">9640</span>   व्यवकलनम्</pre>
+    <div class="verse-card" data-verse="13"></div>
+    <p class="prose"><strong>In short:</strong> write the numbers one below the other so that units sit under units, tens under tens, and so on. Then add (or subtract) column by column. Bhāskara says you may go either way, from the units upward or from the highest place downward. Carrying and borrowing are not mentioned in the verse; the teacher is expected to explain them.</p>
+    <p class="prose">His example (śloka 14) asks Līlāvatī to add 2, 5, 32, 193, 18, 10 and 100, and then subtract the total from 10,000:</p>
+    <div class="pati pati-small">
+      <div class="board-scroll"><div class="board" id="addBoard"></div></div>
     </div>
   </section>
 
-  <!-- ४ गुणनम् -->
-  <section class="topic" id="gunana">
+  <!-- ═════ Ślokas 15–17 ═════ -->
+  <section class="topic" id="s15">
     <div class="topic-head">
-      <span class="topic-num">४</span>
+      <span class="topic-num">श्लोकाः १५–१७</span>
       <h2 class="topic-title">गुणनम्</h2>
-      <span class="topic-en">Multiplication</span>
+      <span class="topic-en">Five ways to multiply, in two and a half verses</span>
     </div>
-    <!-- Add the सूत्रम् verse(s) for multiplication here -->
-    <p class="rule"><strong>The rule:</strong> Bhaskara gives several ways to multiply and expects the same answer from each — digit by digit (<em>रूपगुणनम्</em>), splitting the multiplier by place (<em>स्थानविभागः</em>), splitting it into factors (<em>खण्डगुणनम्</em>), and adding or subtracting a convenient number (<em>इष्टगुणनम्</em>).</p>
-    <div class="verse example">
-      <span class="verse-label">उदाहरणम्</span>
-      बाले बालकुरङ्गलोलनयने लीलावति प्रोच्यतां<br>
-      पञ्चत्र्येकमिता दिवाकरगुणा अङ्काः कति स्युर्यदि ।<br>
-      रूपस्थानविभागखण्डगुणने कल्यासि कल्याणिनि<br>
-      छिन्नास्तेन गुणेन ते च गुणिता जाताः कति स्युर्वद ॥
-    </div>
-    <p class="rule">“Lilavati, with eyes as restless as a fawn’s: what is 135 multiplied by 12 (<em>दिवाकर</em>, the twelve suns)? And when that product is divided by 12, what comes back?”</p>
-    <div class="pati">
-      <div class="pati-label">पाट्याम् · one problem, four methods</div>
-<pre>1. रूपगुणनम्  (digit by digit)
-   135 × 12 = (100 + 30 + 5) × 12
-            = 1200 + 360 + 60 = <span class="ans">1620</span>
+    <div class="verse-card" data-verse="15"></div>
 
-2. स्थानविभागः  (split the multiplier by place: 12 = 10 + 2)
-   135 × 10 = 1350
-   135 × 2  =  270
-              ────
-              <span class="ans">1620</span>
-
-3. खण्डगुणनम्  (split into factors: 12 = 4 × 3)
-   135 × 4 = 540,   540 × 3 = <span class="ans">1620</span>
-
-4. इष्टगुणनम्  (use a convenient number: 12 = 20 − 8)
-   135 × 20 − 135 × 8 = 2700 − 1080 = <span class="ans">1620</span></pre>
-    </div>
+    <p class="prose">The book reads five methods out of these verses:</p>
+    <ol class="method-list">
+      <li><span class="mname">Direct<i>गुण्यान्त्यमङ्कं गुणकेन हन्यात्</i></span><span class="mdesc">Multiply each digit of the multiplicand by the whole multiplier, one place at a time, carrying as you go.</span></li>
+      <li><span class="mname">Split<i>गुणखण्डतुल्यः … युतः</i></span><span class="mdesc">Break the multiplier into convenient parts, multiply by each part, and add the results.</span></li>
+      <li><span class="mname">Factor<i>भक्तो गुणः शुध्यति येन</i></span><span class="mdesc">If the multiplier divides exactly by some number, multiply by that number and then by the quotient.</span></li>
+      <li><span class="mname">Place<i>स्थानैः पृथग्वा गुणितः समेतः</i></span><span class="mdesc">Multiply by each digit of the multiplier separately, write each result one place further left, and add.</span></li>
+      <li><span class="mname">Adding or subtracting<i>इष्टोनयुक्तेन गुणेन</i></span><span class="mdesc">Change the multiplier to a convenient number, multiply, then add or subtract the multiplicand times the difference.</span></li>
+    </ol>
   </section>
 
-  <!-- ५ भागहारः -->
-  <section class="topic" id="bhaga">
+  <!-- ═════ Śloka 18 + interactive ═════ -->
+  <section class="topic" id="s18">
     <div class="topic-head">
-      <span class="topic-num">५</span>
-      <h2 class="topic-title">भागहारः</h2>
-      <span class="topic-en">Division</span>
+      <span class="topic-num">श्लोकः १८</span>
+      <h2 class="topic-title">उदाहरणम्</h2>
+      <span class="topic-en">Līlāvatī’s problem: 135 × 12</span>
     </div>
-    <!-- Add the सूत्रम् verse for division here -->
-    <p class="rule"><strong>The rule:</strong> take from the dividend, starting at its highest place, the largest multiple of the divisor that fits; the multiplier is the next digit of the quotient. Where possible, divide by the factors of the divisor one after another. The second half of the example above asks this: 1620 ÷ 12.</p>
-    <div class="pati">
-      <div class="pati-label">पाट्याम् · working</div>
-<pre>        135
-     ┌─────
-  12 │ 1620
-       12
-       ──
-        42
-        36
-        ──
-         60
-         60
-         ──
-          0       1620 ÷ 12 = <span class="ans">135</span>
+    <div class="verse-card" data-verse="18"></div>
+    <p class="prose">“Five, three, one” is 135, because Indian tradition reads digits from right to left (<span lang="sa" style="font-family:'Noto Serif Devanagari',serif;">अङ्कानां वामतो गतिः</span>). <em>Divākara</em>, the sun, stands for 12, since there are twelve Ādityas.</p>
 
-by factors:  1620 ÷ 4 = 405,  405 ÷ 3 = <span class="ans">135</span></pre>
-    </div>
-  </section>
+    <h3 class="block-title" style="font-size: 1.4rem; margin: 30px 0 6px;">Try it on the pāṭī</h3>
+    <p class="prose">Enter any two numbers and choose a method. The slate works it out one step at a time, the way the book describes. It starts with Līlāvatī’s own numbers.</p>
 
-  <!-- ६ वर्गः -->
-  <section class="topic" id="varga">
-    <div class="topic-head">
-      <span class="topic-num">६</span>
-      <h2 class="topic-title">वर्गः</h2>
-      <span class="topic-en">Squaring</span>
-    </div>
-    <!-- Add the सूत्रम् verse for squaring here -->
-    <p class="rule"><strong>The rule:</strong> square the last digit, then add twice that digit times each of the others; repeat after setting the last digit aside. Equivalently, split the number into two parts: (a + b)² = a² + 2ab + b².</p>
-    <div class="verse example">
-      <span class="verse-label">उदाहरणम्</span>
-      सखे नवानां च चतुर्दशानां ब्रूहि त्रिहीनस्य शतत्रयस्य ।<br>
-      पञ्चोत्तरस्याप्ययुतस्य वर्गं जानासि चेद्वर्गविधानमार्गम् ॥
-    </div>
-    <p class="rule">“Friend, if you know the method of squaring, tell me the squares of 9, 14, 300 less 3, and 10,000 plus 5.”</p>
-    <div class="pati">
-      <div class="pati-label">पाट्याम् · working</div>
-<pre>9²     = <span class="ans">81</span>
-14²    = (10 + 4)²   = 100 + 80 + 16          = <span class="ans">196</span>
-297²   = (300 − 3)²  = 90000 − 1800 + 9       = <span class="ans">88209</span>
-10005² = (10000 + 5)² = 100000000 + 100000 + 25 = <span class="ans">100100025</span></pre>
-    </div>
-  </section>
+    <div class="calc">
+      <div class="calc-inputs">
+        <div class="field"><label for="inA"><b>गुण्यः</b> multiplicand</label><input id="inA" type="text" inputmode="numeric" value="135" autocomplete="off"></div>
+        <span class="times" aria-hidden="true">×</span>
+        <div class="field"><label for="inB"><b>गुणकः</b> multiplier</label><input id="inB" type="text" inputmode="numeric" value="12" autocomplete="off"></div>
+      </div>
+      <p class="calc-msg" id="calcMsg" role="alert"></p>
 
-  <!-- ७ वर्गमूलम् -->
-  <section class="topic" id="vargamula">
-    <div class="topic-head">
-      <span class="topic-num">७</span>
-      <h2 class="topic-title">वर्गमूलम्</h2>
-      <span class="topic-en">Square root</span>
-    </div>
-    <!-- Add the सूत्रम् verse for square root here -->
-    <p class="rule"><strong>The rule:</strong> mark the places from the right as odd (<em>विषम</em>) and even (<em>सम</em>), which splits the number into pairs. Take the largest square from the leftmost group; then repeatedly divide by twice the root found so far, subtract the square of the new digit, and bring down the next pair. The example asks for the roots of the squares just found.</p>
-    <div class="pati">
-      <div class="pati-label">पाट्याम् · √88209</div>
-<pre>  8 | 82 | 09          root so far
-  4                      2      (2² = 4)
-  ─
-  4 82
-  4 41                  29      (2×2 = 4, then 49 × 9 = 441)
-  ────
-    41 09
-    41 09              297      (2×29 = 58, then 587 × 7 = 4109)
-    ─────
-        0              √88209 = <span class="ans">297</span></pre>
-    </div>
-  </section>
+      <div class="tabs" role="tablist" aria-label="Method of multiplication" id="tabs"></div>
+      <div class="method-cfg" id="cfg"></div>
 
-  <!-- ८ घनः -->
-  <section class="topic" id="ghana">
-    <div class="topic-head">
-      <span class="topic-num">८</span>
-      <h2 class="topic-title">घनः</h2>
-      <span class="topic-en">Cubing</span>
-    </div>
-    <!-- Add the सूत्रम् verse for cubing here -->
-    <p class="rule"><strong>The rule:</strong> split the number into two parts a and b. The cube is a³ + 3a²b + 3ab² + b³, which Bhaskara also states as a³ + b³ + 3ab(a + b).</p>
-    <div class="verse example">
-      <span class="verse-label">उदाहरणम्</span>
-      नवघनं त्रिघनस्य घनं तथा कथय पञ्चघनस्य घनं च मे ।<br>
-      घनपदं च ततोऽपि घनात्सखे यदि घनेऽस्ति घना भवतो मतिः ॥
-    </div>
-    <p class="rule">“Tell me the cube of 9, the cube of the cube of 3 (that is, 27), and the cube of the cube of 5 (125), and then their cube roots, friend, if your understanding of cubes is solid.”</p>
-    <div class="pati">
-      <div class="pati-label">पाट्याम् · working</div>
-<pre>9³   = <span class="ans">729</span>
-27³  = (20 + 7)³  = 20³ + 7³ + 3·20·7·(27)
-                  = 8000 + 343 + 11340          = <span class="ans">19683</span>
-125³ = (100 + 25)³ = 100³ + 25³ + 3·100·25·(125)
-                  = 1000000 + 15625 + 937500    = <span class="ans">1953125</span></pre>
-    </div>
-  </section>
-
-  <!-- ९ घनमूलम् -->
-  <section class="topic" id="ghanamula">
-    <div class="topic-head">
-      <span class="topic-num">९</span>
-      <h2 class="topic-title">घनमूलम्</h2>
-      <span class="topic-en">Cube root</span>
-    </div>
-    <!-- Add the सूत्रम् verse for cube root here -->
-    <p class="rule"><strong>The rule:</strong> mark the places from the right in groups of three (one <em>घन</em> place followed by two <em>अघन</em> places). Take the largest cube from the leftmost group; divide by three times the square of the root found so far to get the next digit, then subtract the remaining terms of the cube before bringing down the next group.</p>
-    <div class="pati">
-      <div class="pati-label">पाट्याम् · ∛19683</div>
-<pre>  19 | 683                root so far
-   8                      2       (2³ = 8)
-  ──
-  11 6                            divide by 3·2² = 12  →  next digit 7
-   8 4                            3·2²·7  = 84
-  ────
-   3 28                           3·2·7²  = 294
-   2 94
-  ─────
-     343                          7³      = 343
-     343
-     ───
-       0                  ∛19683 = <span class="ans">27</span>
-
-likewise ∛729 = <span class="ans">9</span>,   ∛1953125 = <span class="ans">125</span></pre>
+      <div class="pati">
+        <div class="pati-top">
+          <span class="pati-title" id="patiTitle"></span>
+          <span class="step-count" id="stepCount"></span>
+        </div>
+        <div class="board-scroll"><div class="board" id="board"></div></div>
+        <div class="caption" id="caption" aria-live="polite"></div>
+        <div class="controls">
+          <button class="ctl" id="btnPrev" type="button">◀ Back</button>
+          <button class="ctl" id="btnPlay" type="button">▶ Play</button>
+          <button class="ctl" id="btnNext" type="button">Next ▶</button>
+          <button class="ctl ghost" id="btnAll" type="button" aria-expanded="false">Compare all five</button>
+        </div>
+      </div>
+      <div class="compare" id="compare" hidden></div>
+      <p class="division-note" id="divNote"></p>
     </div>
   </section>
 
@@ -474,6 +323,551 @@ likewise ∛729 = <span class="ans">9</span>,   ∛1953125 = <span class="ans">1
 <footer>
   <p>© 2026 Samskrita Sangha, Indian Institute of Science, Bengaluru</p>
 </footer>
+
+<script>
+/* ════════════════════════════════════════════════════════════════
+   VERSE DATA
+   To add a śloka: add an entry here and put
+   <div class="verse-card" data-verse="NUMBER"></div> in the page.
+   words: [Devanagari, transliteration, meaning, optional parts]
+   parts: [[Devanagari, meaning], ...]  — for compound words
+   A null entry in words starts a new line of chips.
+   ════════════════════════════════════════════════════════════════ */
+const VERSES = {
+  1: {
+    mula: [{
+      n: '१',
+      dev: ['प्रीतिं भक्तजनस्य यो जनयते विघ्नं विनिघ्नन्', 'स्मृतस्तं वृंदारकवृंदवंदितपदं नत्वा मतंगाननम् ।', 'पाटीं सद्गणितस्य वच्मि चतुरप्रीतिप्रदां प्रस्फुटाम्', 'संक्षिप्ताक्षरकोमलामलपदैर्लालित्यलीलावतीम् ॥'],
+      iast: ['prītiṃ bhaktajanasya yo janayate vighnaṃ vinighnan', 'smṛtas taṃ vṛndārakavṛndavanditapadaṃ natvā mataṅgānanam |', 'pāṭīṃ sadgaṇitasya vacmi caturaprītipradāṃ prasphuṭām', 'saṃkṣiptākṣarakomalāmalapadair lālityalīlāvatīm ||']
+    }],
+    words: [
+      ['प्रीतिम्', 'prītim', 'love, joy'],
+      ['भक्तजनस्य', 'bhaktajanasya', 'of the devotees', [['भक्त', 'devotee'], ['जन', 'people']]],
+      ['यः', 'yaḥ', 'he who'],
+      ['जनयते', 'janayate', 'creates, brings about'],
+      ['विघ्नम्', 'vighnam', 'obstacle'],
+      ['विनिघ्नन्', 'vinighnan', 'destroying'],
+      ['स्मृतः', 'smṛtaḥ', 'when remembered'],
+      null,
+      ['तम्', 'tam', 'to him'],
+      ['वृंदारकवृंदवंदितपदम्', 'vṛndāraka-vṛnda-vandita-padam', 'whose feet are worshipped by the hosts of gods', [['वृंदारक', 'gods'], ['वृंद', 'multitude, host'], ['वंदित', 'worshipped'], ['पद', 'feet']]],
+      ['नत्वा', 'natvā', 'having bowed'],
+      ['मतंगाननम्', 'mataṅga-ānanam', 'the elephant-faced one (Gaṇeśa)', [['मतंग', 'elephant'], ['आनन', 'face']]],
+      null,
+      ['पाटीम्', 'pāṭīm', 'the pāṭī — methods of calculation (worked on a board)'],
+      ['सद्गणितस्य', 'sad-gaṇitasya', 'of sound mathematics', [['सत्', 'good, true'], ['गणित', 'mathematics']]],
+      ['वच्मि', 'vacmi', 'I speak, I set forth'],
+      ['चतुरप्रीतिप्रदाम्', 'catura-prīti-pradām', 'which gives delight to the clever', [['चतुर', 'clever, discerning'], ['प्रीति', 'delight'], ['प्रदा', 'giver']]],
+      ['प्रस्फुटाम्', 'prasphuṭām', 'very clear'],
+      null,
+      ['संक्षिप्ताक्षरकोमलामलपदैः', 'saṃkṣipta-akṣara-komala-amala-padaiḥ', 'with words that are brief in syllables, gentle and flawless', [['संक्षिप्त', 'brief'], ['अक्षर', 'syllable'], ['कोमल', 'soft, gentle'], ['अमल', 'spotless'], ['पद', 'word']]],
+      ['लालित्यलीलावतीम्', 'lālitya-līlāvatīm', 'Līlāvatī, full of grace and charm', [['लालित्य', 'elegance, charm'], ['लीलावती', 'playful, graceful (also the name of the book)']]]
+    ],
+    anvaya: 'यः स्मृतः (सन्) विघ्नं विनिघ्नन् भक्तजनस्य प्रीतिं जनयते, तं वृंदारकवृंदवंदितपदं मतंगाननं नत्वा, संक्षिप्ताक्षरकोमलामलपदैः लालित्यलीलावतीं चतुरप्रीतिप्रदां प्रस्फुटां सद्गणितस्य पाटीं वच्मि ।',
+    bhava: 'I bow to the elephant-faced Gaṇeśa, whose feet are worshipped by all the gods, and who, when remembered, destroys obstacles and fills his devotees with joy. Having bowed to him, I set out the pāṭī of sound mathematics: clear, pleasing to the discerning, and written in brief, gentle, faultless words. Because it is so graceful, I call it Līlāvatī. The last word works two ways: it describes the style of the book and gives the book its name.'
+  },
+
+  11: {
+    mula: [{
+      n: '११',
+      dev: ['लीलागललुलल्लोलकालव्यालविलासिने ।', 'गणेशाय नमो नीलकमलामलकान्तये ॥'],
+      iast: ['līlāgalalulallolakālavyālavilāsine |', 'gaṇeśāya namo nīlakamalāmalakāntaye ||']
+    }],
+    words: [
+      ['लीलागललुलल्लोलकालव्यालविलासिने', 'līlā-gala-lulat-lola-kāla-vyāla-vilāsine', 'to him who is adorned with a restless black serpent playfully swaying on his neck', [['लीला', 'playfully'], ['गल', 'neck'], ['लुलत्', 'swaying'], ['लोल', 'restless'], ['काल', 'black, deadly'], ['व्याल', 'serpent'], ['विलासिन्', 'one who shines with, is adorned by']]],
+      null,
+      ['गणेशाय', 'gaṇeśāya', 'to Gaṇeśa'],
+      ['नमः', 'namaḥ', 'salutations'],
+      ['नीलकमलामलकान्तये', 'nīla-kamala-amala-kāntaye', 'to him whose spotless lustre is like a blue lotus', [['नील', 'blue'], ['कमल', 'lotus'], ['अमल', 'spotless'], ['कान्ति', 'lustre, radiance']]]
+    ],
+    anvaya: 'लीलागललुलल्लोलकालव्यालविलासिने नीलकमलामलकान्तये गणेशाय नमः ।',
+    bhava: 'Salutations to Gaṇeśa, who wears a restless black serpent that sways playfully around his neck, and whose pure radiance is like that of a blue lotus. Bhāskara opens Chapter 2 (place values of digits) with this second invocation. Notice how the long first compound is built almost entirely from the sounds l and v — the poet in Bhāskara shows off before the mathematician gets to work.'
+  },
+
+  13: {
+    intro: 'अथ संकलित-व्यवकलितयोः करणसूत्रं वृत्तार्धम् । — “Now the rule for addition and subtraction, in half a verse.”',
+    mula: [{
+      n: '१३',
+      dev: ['कार्यः क्रमादुत्क्रमतोऽथवाङ्कयोगो यथा स्थानकमंतरं वा ॥'],
+      iast: ['kāryaḥ kramād utkramato ’thavāṅkayogo yathā sthānakam antaraṃ vā ||']
+    }],
+    words: [
+      ['अङ्कयोगः', 'aṅka-yogaḥ', 'addition of the numbers', [['अङ्क', 'number, digit'], ['योग', 'joining, sum']]],
+      ['अंतरम्', 'antaram', 'the difference (subtraction)'],
+      ['वा', 'vā', 'or'],
+      ['यथास्थानकम्', 'yathā-sthānakam', 'place by place (units with units, tens with tens)'],
+      ['क्रमात्', 'kramāt', 'in order — from the units place leftward'],
+      ['अथवा', 'athavā', 'or else'],
+      ['उत्क्रमतः', 'utkramataḥ', 'in reverse order — from the highest place rightward'],
+      ['कार्यः', 'kāryaḥ', 'should be done']
+    ],
+    wordsNote: 'Shown in prose order (अन्वयः) rather than verse order, so it reads as a sentence.',
+    anvaya: 'अङ्कयोगः अंतरं वा यथास्थानकं क्रमात् अथवा उत्क्रमतः कार्यः ।',
+    bhava: 'Addition or subtraction of numbers should be done place by place, either from right to left or from left to right.'
+  },
+
+  15: {
+    intro: 'अथ गुणने करणसूत्रं सार्धवृत्तद्वयम् — “Now the rule for multiplication, in two and a half verses.”',
+    mula: [
+      { n: '१५', dev: ['गुण्यांत्यमंकं गुणकेन हन्यादुत्सारितेनैवमुपान्त्यमादीन् ।', 'गुण्यस्त्वधोऽधोगुणखण्डतुल्यस्तैः खण्डकैः संगुणितो युतो वा ॥'],
+        iast: ['guṇyāntyam aṅkaṃ guṇakena hanyād utsāritenaivam upāntyam ādīn |', 'guṇyas tv adho ’dho guṇakhaṇḍatulyas taiḥ khaṇḍakaiḥ saṃguṇito yuto vā ||'] },
+      { n: '१६', dev: ['भक्तो गुणः शुध्यति येन तेन लब्ध्या च गुण्यो गुणितः फलं वा ।', 'द्विधा भवेद्रूपविभाग एवं स्थानैः पृथग्वा गुणितः समेतः ॥'],
+        iast: ['bhakto guṇaḥ śudhyati yena tena labdhyā ca guṇyo guṇitaḥ phalaṃ vā |', 'dvidhā bhaved rūpavibhāga evaṃ sthānaiḥ pṛthag vā guṇitaḥ sametaḥ ||'] },
+      { n: '१७', dev: ['इष्टोनयुक्तेन गुणेन निघ्नोऽभीष्टघ्नगुण्यान्वितवर्जितो वा ॥'],
+        iast: ['iṣṭonayuktena guṇena nighno ’bhīṣṭaghnaguṇyānvitavarjito vā ||'] }
+    ],
+    words: [
+      ['गुण्यान्त्यम्', 'guṇya-antyam', 'the last digit of the multiplicand', [['गुण्य', 'multiplicand'], ['अन्त्य', 'last']]],
+      ['अङ्कम्', 'aṅkam', 'digit'],
+      ['गुणकेन', 'guṇakena', 'by the multiplier'],
+      ['हन्यात्', 'hanyāt', 'one should multiply (literally “strike”)'],
+      ['उत्सारितेन', 'utsāritena', 'with (the multiplier) moved along'],
+      ['एवम्', 'evam', 'in the same way'],
+      ['उपान्त्यम्', 'upāntyam', 'the next-to-last digit'],
+      ['आदीन्', 'ādīn', 'and the rest'],
+      null,
+      ['गुण्यः', 'guṇyaḥ', 'the multiplicand'],
+      ['तु', 'tu', 'and'],
+      ['अधोऽधः', 'adho ’dhaḥ', '(written) one below the other'],
+      ['गुणखण्डतुल्यः', 'guṇa-khaṇḍa-tulyaḥ', 'as many times as there are parts of the multiplier', [['गुण', 'multiplier'], ['खण्ड', 'part'], ['तुल्य', 'equal (in number)']]],
+      ['तैः खण्डकैः', 'taiḥ khaṇḍakaiḥ', 'by those parts'],
+      ['संगुणितः', 'saṃguṇitaḥ', 'multiplied'],
+      ['युतः', 'yutaḥ', 'added together'],
+      ['वा', 'vā', 'or'],
+      null,
+      ['भक्तः', 'bhaktaḥ', 'divided'],
+      ['गुणः', 'guṇaḥ', 'the multiplier'],
+      ['शुध्यति', 'śudhyati', 'divides exactly (literally “becomes clean”, leaving no remainder)'],
+      ['येन', 'yena', 'by which number'],
+      ['तेन', 'tena', 'by that'],
+      ['लब्ध्या', 'labdhyā', 'by the quotient'],
+      ['च', 'ca', 'and'],
+      ['गुणितः', 'guṇitaḥ', 'multiplied'],
+      ['फलम्', 'phalam', 'the result, the product'],
+      null,
+      ['द्विधा', 'dvidhā', 'in two ways'],
+      ['भवेत्', 'bhavet', 'can be'],
+      ['रूपविभागः', 'rūpa-vibhāgaḥ', 'splitting of the number', [['रूप', 'number, form'], ['विभाग', 'division, splitting']]],
+      ['स्थानैः', 'sthānaiḥ', 'by places (digits)'],
+      ['पृथक्', 'pṛthak', 'separately'],
+      ['समेतः', 'sametaḥ', 'added together'],
+      null,
+      ['इष्टोनयुक्तेन', 'iṣṭa-ūna-yuktena', 'by (the multiplier) decreased or increased by a chosen number', [['इष्ट', 'a chosen number'], ['ऊन', 'decreased'], ['युक्त', 'increased']]],
+      ['गुणेन', 'guṇena', 'by the multiplier'],
+      ['निघ्नः', 'nighnaḥ', 'multiplied'],
+      ['अभीष्टघ्नगुण्य', 'abhīṣṭa-ghna-guṇya', 'the multiplicand times the chosen number', [['अभीष्ट', 'chosen number'], ['घ्न', 'multiplied'], ['गुण्य', 'multiplicand']]],
+      ['अन्वितवर्जितः', 'anvita-varjitaḥ', 'added or subtracted (respectively)', [['अन्वित', 'added'], ['वर्जित', 'removed, subtracted']]]
+    ],
+    bhava: 'Multiply the last digit of the multiplicand by the multiplier, then move the multiplier along and do the same for the next digit and the rest (direct method). Or split the multiplier into parts, write the multiplicand that many times one below the other, multiply by each part and add (split method). Or, if some number divides the multiplier exactly, multiply by that number and then by the quotient (factor method). Or multiply by each digit of the multiplier separately in its place and add (place method). Or multiply by the multiplier decreased or increased by a chosen number, then add or subtract the multiplicand times that chosen number (adding/subtracting method).'
+  },
+
+  18: {
+    mula: [{
+      n: '१८',
+      dev: ['बाले बालकुरंगलोलनयने लीलावति प्रोच्यताम्', 'पंचत्र्येकमिता दिवाकरगुणा अंकाः कति स्युर्यदि ।', 'रूपस्थानविभागखंडगुणने कल्पासि कल्याणिनि', 'छिन्नास्तेन गुणेन ते च गुणिता अंकाः कति स्युर्वद ॥'],
+      iast: ['bāle bālakuraṅgalolanayane līlāvati procyatām', 'pañcatryekamitā divākaraguṇā aṅkāḥ kati syur yadi |', 'rūpasthānavibhāgakhaṇḍaguṇane kalpāsi kalyāṇini', 'chinnās tena guṇena te ca guṇitā aṅkāḥ kati syur vada ||']
+    }],
+    words: [
+      ['बाले', 'bāle', 'O girl'],
+      ['बालकुरंगलोलनयने', 'bāla-kuraṅga-lola-nayane', 'O you whose eyes are as lively as a young deer’s', [['बाल', 'young'], ['कुरंग', 'deer'], ['लोल', 'lively, restless'], ['नयन', 'eye']]],
+      ['लीलावति', 'līlāvati', 'O Līlāvatī'],
+      ['प्रोच्यताम्', 'procyatām', 'let it be told'],
+      null,
+      ['पंचत्र्येकमिताः', 'pañca-tri-eka-mitāḥ', 'measured as five, three, one — i.e. 135', [['पंच', 'five'], ['त्रि', 'three'], ['एक', 'one'], ['मित', 'measured']]],
+      ['दिवाकरगुणाः', 'divākara-guṇāḥ', 'multiplied by the sun — i.e. by 12', [['दिवाकर', 'sun (12, for the twelve Ādityas)'], ['गुण', 'multiplied']]],
+      ['अंकाः', 'aṅkāḥ', 'the number'],
+      ['कति', 'kati', 'how much'],
+      ['स्युः', 'syuḥ', 'would it be'],
+      ['यदि', 'yadi', 'if'],
+      null,
+      ['रूपस्थानविभागखंडगुणने', 'rūpa-sthāna-vibhāga-khaṇḍa-guṇane', 'in multiplying by digits, by places, by splitting and by parts', [['रूप', 'digit / form'], ['स्थान', 'place'], ['विभाग', 'splitting'], ['खंड', 'part'], ['गुणन', 'multiplication']]],
+      ['कल्पा असि', 'kalpā asi', 'you are skilled'],
+      ['कल्याणिनि', 'kalyāṇini', 'O auspicious one'],
+      null,
+      ['छिन्नाः', 'chinnāḥ', 'divided'],
+      ['तेन गुणेन', 'tena guṇena', 'by that same multiplier'],
+      ['ते च गुणिताः अंकाः', 'te ca guṇitāḥ aṅkāḥ', 'and that product'],
+      ['कति स्युः', 'kati syuḥ', 'what would it become'],
+      ['वद', 'vada', 'tell me']
+    ],
+    bhava: 'O Līlāvatī, girl with eyes as lively as a young deer’s — if you are skilled in multiplying by digits, by places, by splitting and by parts, tell me: what is 135 multiplied by 12? And, auspicious one, what do you get when that product is divided by the same 12?'
+  }
+};
+
+/* ── Render verse cards ── */
+let uid = 0;
+function el(tag, cls, html) { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+
+document.querySelectorAll('.verse-card[data-verse]').forEach(card => {
+  const v = VERSES[card.dataset.verse]; if (!v) return;
+  const id = 'v' + (uid++);
+
+  if (v.intro) card.appendChild(el('div', 'vc-section', `<p class="anvaya" style="font-size:1.02rem;color:var(--text-muted)">${v.intro}</p>`)).style.borderTop = 'none';
+
+  v.mula.forEach(m => {
+    const mu = el('div', 'mula');
+    mu.innerHTML = `<div class="mula-dev" lang="sa">${m.dev.join('<br>')} <span class="vnum">${m.n} ॥</span></div>
+                    <div class="mula-iast">${m.iast.join('<br>')}</div>`;
+    card.appendChild(mu);
+  });
+
+  // पदच्छेदः — word chips
+  const sec = el('div', 'vc-section');
+  sec.innerHTML = `<p class="vc-label">पदच्छेदः <span>word split — tap a word for its meaning</span></p>`;
+  if (v.wordsNote) sec.appendChild(el('p', '', v.wordsNote)).style.cssText = 'margin:-4px 0 10px;color:var(--text-muted);font-size:0.95rem';
+  const chips = el('div', 'chips');
+  const panel = el('div', 'word-panel', '<span class="hint">Tap a word above to see its meaning.</span>');
+  panel.setAttribute('aria-live', 'polite');
+  const real = v.words.filter(Boolean);
+  v.words.forEach(w => {
+    if (!w) { chips.appendChild(el('span', 'chip-break')); return; }
+    const b = el('button', 'chip', `<span class="d" lang="sa">${w[0]}</span><span class="t">${w[1]}</span>`);
+    b.type = 'button'; b.setAttribute('aria-pressed', 'false');
+    b.addEventListener('click', () => {
+      chips.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', 'false'));
+      b.setAttribute('aria-pressed', 'true');
+      let parts = '';
+      if (w[3]) parts = '<div class="wp-parts">' + w[3].map(p => `<span class="pt"><b lang="sa">${p[0]}</b> ${p[1]}</span>`).join('<span class="plus">+</span>') + '</div>';
+      panel.innerHTML = `<div class="wp-head"><span class="wp-dev" lang="sa">${w[0]}</span><span class="wp-iast">${w[1]}</span></div><div class="wp-mean">${w[2]}</div>${parts}`;
+    });
+    chips.appendChild(b);
+  });
+  sec.appendChild(chips); sec.appendChild(panel);
+
+  // प्रतिपदार्थः — full table toggle
+  const tog = el('button', 'linkbtn', 'Show all word meanings (प्रतिपदार्थः)');
+  tog.type = 'button'; tog.setAttribute('aria-expanded', 'false'); tog.setAttribute('aria-controls', id + 't');
+  const wrap = el('div', 'pp-wrap'); wrap.id = id + 't'; wrap.hidden = true;
+  wrap.innerHTML = '<table class="pp-table"><thead><tr><th>पदम्</th><th>Transliteration</th><th>Meaning</th></tr></thead><tbody>' +
+    real.map(w => `<tr><td lang="sa">${w[0]}</td><td>${w[1]}</td><td>${w[2]}</td></tr>`).join('') + '</tbody></table>';
+  tog.addEventListener('click', () => {
+    wrap.hidden = !wrap.hidden;
+    tog.setAttribute('aria-expanded', String(!wrap.hidden));
+    tog.textContent = wrap.hidden ? 'Show all word meanings (प्रतिपदार्थः)' : 'Hide word meanings';
+  });
+  sec.appendChild(tog); sec.appendChild(wrap);
+  card.appendChild(sec);
+
+  if (v.anvaya) card.appendChild(el('div', 'vc-section', `<p class="vc-label">अन्वयः <span>prose order</span></p><p class="anvaya" lang="sa">${v.anvaya}</p>`));
+  card.appendChild(el('div', 'vc-section', `<p class="vc-label">भावार्थः <span>meaning</span></p><p class="bhava">${v.bhava}</p>`));
+});
+
+/* ════════════════════════════════════════════════════════════════
+   THE PĀṬĪ BOARD
+   A board state is a list of rows:
+     { label, op, num, shift, hl:[digit idx from right], fresh:true | freshIdx:[...], small, ans }
+     { rule:true }
+   Digits line up by place value; shift moves a row left by places.
+   ════════════════════════════════════════════════════════════════ */
+function renderBoard(target, rows) {
+  const ncol = Math.max(1, ...rows.filter(r => !r.rule).map(r => String(r.num).length + (r.shift || 0)));
+  target.style.gridTemplateColumns = `auto 1.1em repeat(${ncol}, 1.05em)`;
+  target.innerHTML = '';
+  rows.forEach(r => {
+    if (r.rule) {
+      target.appendChild(el('div', '')); // label column
+      const ru = el('div', 'rule'); ru.style.gridColumn = `2 / span ${ncol + 1}`; target.appendChild(ru);
+      return;
+    }
+    const s = String(r.num), sh = r.shift || 0;
+    const lbl = el('div', 'lbl' + (r.small ? ' row-small' : ''), r.label || '');
+    target.appendChild(lbl);
+    target.appendChild(el('div', 'op', r.op || ''));
+    for (let c = 0; c < ncol; c++) {
+      const p = ncol - 1 - c, idx = p - sh;
+      const ch = (idx >= 0 && idx < s.length) ? s[s.length - 1 - idx] : '';
+      const cell = el('div', 'cell', ch);
+      if (ch) {
+        if (r.hl && r.hl.includes(idx)) cell.classList.add('hl');
+        if (r.ans) cell.classList.add('ans');
+        if (r.fresh || (r.freshIdx && r.freshIdx.includes(idx))) {
+          cell.classList.add('fresh');
+          cell.style.setProperty('--d', (r.fresh ? idx * 0.08 : 0) + 's');
+        }
+      }
+      if (r.small) { cell.style.fontSize = '0.95rem'; cell.style.color = '#9FC6A8'; cell.style.alignSelf = 'end'; }
+      target.appendChild(cell);
+    }
+  });
+}
+
+/* Addition example board (śloka 14) */
+renderBoard(document.getElementById('addBoard'), [
+  { num: '2' }, { num: '5' }, { num: '32' }, { num: '193' }, { num: '18' }, { num: '10' },
+  { op: '+', num: '100' }, { rule: true }, { num: '360', ans: true, label: 'sum' },
+  { num: '10000', label: ' ' }, { op: '−', num: '360' }, { rule: true }, { num: '9640', ans: true, label: 'remainder' }
+]);
+
+/* ════════════════════════════════════════════════════════════════
+   THE FIVE METHODS — each returns { title, steps:[{rows, cap}] }
+   ════════════════════════════════════════════════════════════════ */
+const fmt = n => n.toLocaleString('en-IN');
+
+function mDirect(a, b) {
+  const A = String(a), steps = [];
+  const base = (hl) => [{ label: 'गुण्यः', num: A, hl }, { label: 'गुणकः', op: '×', num: String(b), hl: (hl && hl.length) ? [...String(b)].map((_, i) => i) : [] }, { rule: true }];
+  steps.push({ rows: base([]), cap: `Write the multiplicand ${a} and below it the multiplier ${b}. We multiply each digit of ${a} by the whole of ${b}, starting from the units place.` });
+  let carry = 0, written = '';
+  for (let i = 0; i < A.length; i++) {
+    const d = +A[A.length - 1 - i], prod = d * b + carry, last = i === A.length - 1;
+    const rows = base([i]);
+    let cap;
+    if (last) {
+      written = String(prod) + written;
+      cap = `${d} × ${b}${carry ? ` + ${carry} carried` : ''} = ${prod}. This is the last digit, so write all of ${prod}.`;
+      rows.push({ label: 'फलम्', num: written, freshIdx: [...String(prod)].map((_, k) => i + k) });
+    } else {
+      const w = prod % 10, nc = Math.floor(prod / 10);
+      written = String(w) + written;
+      cap = `${d} × ${b}${carry ? ` + ${carry} carried` : ''} = ${prod}. Write ${w}${nc ? ` and carry ${nc}` : ''}.`;
+      if (nc) rows.splice(3, 0, { label: 'carry', num: String(nc), shift: i + 1, small: true, fresh: true });
+      rows.push({ label: 'फलम्', num: written, freshIdx: [i] });
+      carry = nc;
+    }
+    steps.push({ rows, cap });
+  }
+  steps.push({ rows: [...base([]), { label: 'फलम्', num: String(a * b), ans: true }], cap: `${fmt(a)} × ${fmt(b)} = ${fmt(a * b)}` });
+  return { title: 'Direct method', steps };
+}
+
+function mSplit(a, b, parts) {
+  const steps = [], A = String(a);
+  const eq = `${b} = ${parts.join(' + ')}`;
+  const r0 = parts.map(p => ({ label: `× ${p}`, num: A }));
+  steps.push({ rows: r0, cap: `Split the multiplier: ${eq}. Write the multiplicand ${a} once for each part, one below the other (अधोऽधः).` });
+  const rows = r0.map(r => ({ ...r }));
+  parts.forEach((p, i) => {
+    rows.forEach(r => { delete r.fresh; });
+    rows[i] = { label: `${a} × ${p} =`, num: String(a * p), fresh: true };
+    steps.push({ rows: rows.map(r => ({ ...r })), cap: `Multiply by the part ${p}: ${fmt(a)} × ${p} = ${fmt(a * p)}.` });
+  });
+  const fin = rows.map((r, i) => ({ ...r, fresh: false, op: i === rows.length - 1 ? '+' : '' }));
+  steps.push({ rows: [...fin, { rule: true }, { label: 'फलम्', num: String(a * b), ans: true, fresh: true }], cap: `Add the results (युतः): ${parts.map(p => fmt(a * p)).join(' + ')} = ${fmt(a * b)}.` });
+  return { title: `Split method  ·  ${eq}`, steps };
+}
+
+function mFactor(a, b, factors, swapped) {
+  const steps = [];
+  const [g, m] = swapped ? [b, a] : [a, b];
+  const note = swapped ? ` ${a} has no convenient factors, so (as the book allows) swap the two numbers and factor ${b} instead.` : '';
+  const startLbl = swapped ? 'गुणकः' : 'गुण्यः';
+  steps.push({ rows: [{ label: startLbl, num: String(g) }], cap: `${m} divides exactly (शुध्यति) by ${factors[0]}${factors.length === 2 ? `, giving ${factors[1]}` : ''}: ${m} = ${factors.join(' × ')}.${note} Multiply by one factor, then the result by the next.` });
+  let cur = g; const rows = [{ label: startLbl, num: String(g) }];
+  factors.forEach((f, i) => {
+    const nx = cur * f;
+    rows.forEach(r => delete r.fresh);
+    rows.push({ label: `${cur} × ${f} =`, num: String(nx), fresh: true, ans: i === factors.length - 1 });
+    steps.push({ rows: rows.map(r => ({ ...r })), cap: i === factors.length - 1 ? `${cur} × ${f} = ${fmt(nx)}. So ${fmt(a)} × ${fmt(b)} = ${fmt(nx)}.` : `${fmt(cur)} × ${f} = ${fmt(nx)}.` });
+    cur = nx;
+  });
+  return { title: `Factor method  ·  ${m} = ${factors.join(' × ')}`, steps };
+}
+
+function mPlace(a, b) {
+  const A = String(a), B = String(b), steps = [];
+  const base = (hl) => [{ label: 'गुण्यः', num: A }, { label: 'गुणकः', op: '×', num: B, hl }, { rule: true }];
+  steps.push({ rows: base([]), cap: `Write ${a} and below it ${b}. Multiply ${a} by each digit of ${b} separately (स्थानैः पृथक्).` });
+  const partial = [];
+  for (let j = 0; j < B.length; j++) {
+    const d = +B[B.length - 1 - j];
+    const placeName = ['units', 'tens', 'hundreds', 'thousands', 'ten-thousands'][j] || `10^${j}`;
+    if (d === 0) { steps.push({ rows: [...base([j]), ...partial.map(r => ({ ...r, fresh: false }))], cap: `The ${placeName} digit is 0, so it adds nothing. Skip it.` }); continue; }
+    partial.forEach(r => r.fresh = false);
+    partial.push({ label: `${a} × ${d}`, num: String(a * d), shift: j, fresh: true });
+    steps.push({ rows: [...base([j]), ...partial.map(r => ({ ...r }))], cap: j === 0 ? `Units digit ${d}: ${a} × ${d} = ${a * d}. Write it as it is.` : `${placeName[0].toUpperCase() + placeName.slice(1)} digit ${d}: ${a} × ${d} = ${a * d}. Write it shifted ${j} place${j > 1 ? 's' : ''} to the left.` });
+  }
+  const fin = partial.map((r, i) => ({ ...r, fresh: false, op: i === partial.length - 1 && partial.length > 1 ? '+' : '' }));
+  steps.push({ rows: [...base([]), ...fin, { rule: true }, { label: 'फलम्', num: String(a * b), ans: true, fresh: true }], cap: `Add them together (समेतः): ${fmt(a)} × ${fmt(b)} = ${fmt(a * b)}.` });
+  return { title: 'Place method', steps };
+}
+
+function mIshta(a, b, R) {
+  const steps = [], d = Math.abs(b - R), up = R > b;
+  const eq = up ? `${b} = ${R} − ${d}` : `${b} = ${R} + ${d}`;
+  steps.push({ rows: [{ label: 'गुण्यः', num: String(a) }], cap: `Pick a convenient number (इष्टम्) close to ${b}: ${eq}. Multiply by ${R}, then ${up ? 'subtract' : 'add'} ${a} × ${d}.` });
+  const r1 = { label: `${a} × ${R} =`, num: String(a * R), fresh: true };
+  steps.push({ rows: [r1], cap: `${a} × ${R} = ${fmt(a * R)}. Multiplying by a round number is easy.` });
+  const r2 = { label: `${a} × ${d} =`, num: String(a * d), op: up ? '−' : '+', fresh: true };
+  steps.push({ rows: [{ ...r1, fresh: false }, r2], cap: `${a} × ${d} = ${fmt(a * d)}. This is the अभीष्टघ्नगुण्य — the multiplicand times the chosen difference.` });
+  steps.push({ rows: [{ ...r1, fresh: false }, { ...r2, fresh: false }, { rule: true }, { label: 'फलम्', num: String(a * b), ans: true, fresh: true }], cap: `${up ? 'Subtract' : 'Add'} (${up ? 'वर्जितः' : 'अन्वितः'}): ${fmt(a * R)} ${up ? '−' : '+'} ${fmt(a * d)} = ${fmt(a * b)}.` });
+  return { title: `Adding / subtracting  ·  ${eq}`, steps };
+}
+
+/* ── Defaults for each method's setting ── */
+function defaultSplit(b) {
+  if (b === 12) return [8, 4];                     // the book's own split
+  if (b < 2) return null;
+  if (b >= 10 && b % 10) return [b - b % 10, b % 10];
+  return [Math.ceil(b / 2), Math.floor(b / 2)];
+}
+function factorPair(n) {
+  if (n < 4) return null;
+  for (let f = Math.floor(Math.sqrt(n)); f >= 2; f--) if (n % f === 0) return [f, n / f];
+  return null;
+}
+function defaultIshta(b) {
+  if (b === 12) return 10;                          // the book uses 12 = 10 + 2
+  if (b < 10) return 10;
+  if (b % 10 === 0) return b + 10;
+  return (b % 10 <= 5) ? b - b % 10 : b - b % 10 + 10;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   UI WIRING
+   ════════════════════════════════════════════════════════════════ */
+const METHODS = [
+  { key: 'direct', name: 'Direct', sutra: 'गुण्यान्त्यमङ्कं गुणकेन हन्यात् … (15)' },
+  { key: 'split',  name: 'Split',  sutra: 'गुण्यस्त्वधोऽधो गुणखण्डतुल्यः … युतो वा (15)' },
+  { key: 'factor', name: 'Factor', sutra: 'भक्तो गुणः शुध्यति येन … (16)' },
+  { key: 'place',  name: 'Place',  sutra: 'स्थानैः पृथग्वा गुणितः समेतः (16)' },
+  { key: 'ishta',  name: 'Add / subtract', sutra: 'इष्टोनयुक्तेन गुणेन निघ्नः … (17)' }
+];
+const $ = id => document.getElementById(id);
+const inA = $('inA'), inB = $('inB'), tabs = $('tabs'), cfg = $('cfg'), board = $('board'), caption = $('caption'),
+      btnPrev = $('btnPrev'), btnNext = $('btnNext'), btnPlay = $('btnPlay'), btnAll = $('btnAll'), compare = $('compare'),
+      msg = $('calcMsg'), stepCount = $('stepCount'), patiTitle = $('patiTitle'), divNote = $('divNote');
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+let cur = 'direct', steps = [], idx = 0, timer = null;
+const settings = { split: null, factor: null, ishta: null };   // user overrides; null = automatic
+
+METHODS.forEach((m, i) => {
+  const t = el('button', 'tab', `${i + 1}. ${m.name}`);
+  t.type = 'button'; t.setAttribute('role', 'tab'); t.dataset.key = m.key;
+  t.addEventListener('click', () => { cur = m.key; build(true); });
+  tabs.appendChild(t);
+});
+
+function readNums() {
+  const a = inA.value.trim(), b = inB.value.trim();
+  if (!/^\d+$/.test(a) || !/^\d+$/.test(b)) return { err: 'Please enter whole numbers only (digits 0–9).' };
+  const A = +a, B = +b;
+  if (A < 1 || B < 1) return { err: 'Both numbers should be at least 1.' };
+  if (a.length > 7 || b.length > 5) return { err: 'Keep the multiplicand to 7 digits and the multiplier to 5 digits so it fits on the slate.' };
+  return { a: A, b: B };
+}
+
+function methodResult(key, a, b) {
+  if (key === 'direct') return mDirect(a, b);
+  if (key === 'place') return mPlace(a, b);
+  if (key === 'split') {
+    const parts = settings.split || defaultSplit(b);
+    if (!parts) return { err: `${b} is too small to split into parts.` };
+    if (parts.reduce((s, x) => s + x, 0) !== b) return { err: `The parts add up to ${parts.reduce((s, x) => s + x, 0)}, not ${b}.` };
+    return mSplit(a, b, parts);
+  }
+  if (key === 'factor') {
+    let f = settings.factor, swapped = false;
+    if (f && f.reduce((s, x) => s * x, 1) !== b) return { err: `${f.join(' × ')} is ${f.reduce((s, x) => s * x, 1)}, not ${b}.` };
+    if (!f) { f = factorPair(b); if (b === 12) f = [3, 4]; }
+    if (!f) { const g = factorPair(a); if (g) { f = g; swapped = true; } }
+    if (!f) return { err: `Neither ${a} nor ${b} can be broken into factors, so this method can’t be used here — exactly as the book says.` };
+    return mFactor(a, b, f, swapped);
+  }
+  if (key === 'ishta') {
+    const R = settings.ishta || defaultIshta(b);
+    if (R === b) return { err: `Choose a number different from ${b} itself.` };
+    if (R < 1) return { err: 'The chosen number must be at least 1.' };
+    return mIshta(a, b, R);
+  }
+}
+
+function renderCfg(a, b) {
+  const m = METHODS.find(x => x.key === cur);
+  let html = `<span class="sutra-ref" lang="sa">${m.sutra}</span>`;
+  if (cur === 'split') {
+    const v = (settings.split || defaultSplit(b) || []).join(' + ');
+    html += `<label>Split ${b} as <input id="cfgIn" value="${v}" aria-label="Parts of the multiplier, separated by +"></label>`;
+  } else if (cur === 'factor') {
+    const f = settings.factor || (b === 12 ? [3, 4] : factorPair(b));
+    html += `<label>Factors <input id="cfgIn" value="${f ? f.join(' × ') : ''}" aria-label="Factors of the multiplier, separated by ×"></label>`;
+  } else if (cur === 'ishta') {
+    const R = settings.ishta || defaultIshta(b);
+    html += `<label>Convenient number <input id="cfgIn" value="${R}" inputmode="numeric" aria-label="Convenient number near the multiplier"></label>`;
+  }
+  cfg.innerHTML = html;
+  const ci = $('cfgIn');
+  if (ci) ci.addEventListener('change', () => {
+    const raw = ci.value.trim();
+    if (cur === 'split') settings.split = raw ? raw.split(/[+,\s]+/).filter(Boolean).map(Number) : null;
+    if (cur === 'factor') settings.factor = raw ? raw.split(/[×x*,\s]+/i).filter(Boolean).map(Number) : null;
+    if (cur === 'ishta') settings.ishta = raw ? Number(raw) : null;
+    build(true, true);
+  });
+}
+
+function build(autoplay, keepCfg) {
+  stop();
+  tabs.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', String(t.dataset.key === cur)));
+  const n = readNums();
+  if (n.err) { msg.textContent = n.err; board.innerHTML = ''; caption.textContent = ''; stepCount.textContent = ''; divNote.textContent = ''; steps = []; syncBtns(); return; }
+  msg.textContent = '';
+  if (!keepCfg) renderCfg(n.a, n.b);
+  const r = methodResult(cur, n.a, n.b);
+  if (r.err) { msg.textContent = r.err; steps = []; board.innerHTML = ''; caption.textContent = ''; stepCount.textContent = ''; patiTitle.textContent = ''; syncBtns(); }
+  else { steps = r.steps; patiTitle.textContent = r.title; idx = 0; show(); if (autoplay && !reduceMotion) play(); }
+  divNote.innerHTML = `<strong>The second question of śloka 18</strong> (छिन्नास्तेन गुणेन): ${fmt(n.a * n.b)} ÷ ${fmt(n.b)} = <strong>${fmt(n.a)}</strong> — dividing the product by the same multiplier gives back the multiplicand. Division is the next chapter.`;
+  if (!compare.hidden) renderCompare();
+}
+
+function show() {
+  if (!steps.length) return;
+  renderBoard(board, steps[idx].rows);
+  caption.textContent = steps[idx].cap;
+  stepCount.textContent = `Step ${idx + 1} of ${steps.length}`;
+  syncBtns();
+}
+function syncBtns() {
+  btnPrev.disabled = !steps.length || idx === 0;
+  btnNext.disabled = !steps.length || idx >= steps.length - 1;
+  btnPlay.disabled = !steps.length;
+  btnPlay.textContent = timer ? '❚❚ Pause' : (steps.length && idx >= steps.length - 1 ? '↺ Replay' : '▶ Play');
+}
+function play() {
+  if (idx >= steps.length - 1) { idx = 0; show(); }
+  timer = setInterval(() => {
+    if (idx < steps.length - 1) { idx++; show(); }
+    if (idx >= steps.length - 1) stop();
+  }, 1900);
+  syncBtns();
+}
+function stop() { if (timer) { clearInterval(timer); timer = null; } syncBtns(); }
+
+btnPrev.addEventListener('click', () => { stop(); if (idx > 0) { idx--; show(); } });
+btnNext.addEventListener('click', () => { stop(); if (idx < steps.length - 1) { idx++; show(); } });
+btnPlay.addEventListener('click', () => { timer ? stop() : play(); });
+
+let debounce;
+[inA, inB].forEach(inp => inp.addEventListener('input', () => {
+  settings.split = settings.factor = settings.ishta = null;   // new numbers → recompute defaults
+  clearTimeout(debounce); debounce = setTimeout(() => build(true), 450);
+}));
+
+function renderCompare() {
+  const n = readNums(); compare.innerHTML = '';
+  if (n.err) return;
+  METHODS.forEach((m, i) => {
+    const r = methodResult(m.key, n.a, n.b);
+    const box = el('div', 'pati pati-small');
+    box.appendChild(el('h4', '', `${i + 1}. ${r.err ? m.name : r.title}`));
+    if (r.err) { box.appendChild(el('p', '', r.err)).style.cssText = 'margin:0;font-family:Kalam,cursive;color:#F3EEDC'; }
+    else {
+      const sc = el('div', 'board-scroll'), b = el('div', 'board');
+      sc.appendChild(b); box.appendChild(sc);
+      renderBoard(b, r.steps[r.steps.length - 1].rows.map(x => ({ ...x, fresh: false, freshIdx: null })));
+    }
+    compare.appendChild(box);
+  });
+}
+btnAll.addEventListener('click', () => {
+  compare.hidden = !compare.hidden;
+  btnAll.setAttribute('aria-expanded', String(!compare.hidden));
+  btnAll.textContent = compare.hidden ? 'Compare all five' : 'Hide comparison';
+  if (!compare.hidden) renderCompare();
+});
+
+build(false);
+</script>
 
 </body>
 </html>
